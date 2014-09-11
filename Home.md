@@ -68,6 +68,7 @@ Here I am going to show some examples of how to use icafe library:
 				}
 
 				GIFTweaker.writeAnimatedGIF(images, delays, fout);
+                fout.close();
 			}
 		}
 
