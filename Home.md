@@ -33,7 +33,8 @@ Here I am going to show some examples of how to use icafe library:
 
    Here are the original image and the first split frame:
 
- ![Animated butterfly](https://github.com/dragon66/icafe/raw/master/images/butterfly.gif) ![Butterfly-frame-0](https://github.com/dragon66/icafe/raw/master/images/bufferfly_frame_0.gif)   
+ ![Animated butterfly](https://github.com/dragon66/icafe/raw/master/images/butterfly.gif) 
+![Butterfly-frame-0](https://github.com/dragon66/icafe/raw/master/images/bufferfly_frame_0.gif)   
 
 ***
 * Create animated GIF from a bunch of Java BufferedImage:
