@@ -39,35 +39,35 @@ Here I am going to show some examples of how to use icafe library:
 
    It is equally easy to create an animated GIF from a number of Java BufferedImage:
 
-			import java.awt.image.BufferedImage;
-			import java.io.FileOutputStream;
+		import java.awt.image.BufferedImage;
+		import java.io.FileOutputStream;
 
-			import cafe.image.gif.GIFTweaker;
-			import cafe.util.FileUtils;
+		import cafe.image.gif.GIFTweaker;
+		import cafe.util.FileUtils;
 
-			public class TestGIFTweaker {
+		public class TestGIFTweaker {
 
-				public TestGIFTweaker() {}
+			public TestGIFTweaker() {}
 
-				public static void main(String[] args) throws Exception {
-					FileOutputStream fout = new FileOutputStream("flypiggie.gif");
-					
-					File[] files = FileUtils.listFilesMatching(new File(args[1]), args[2]);
-					
-					BufferedImage[] images = new BufferedImage[files.length];
-					int[] delays = new int[images.length];
-					
-					for(int i = 0; i < files.length; i++) {
-						FileInputStream fin = new FileInputStream(files[i]);
-						BufferedImage image = javax.imageio.ImageIO.read(fin);
-						images[i] = image;
-						delays[i] = 100;
-						fin.close();
-					}
-
-					GIFTweaker.writeAnimatedGIF(images, delays, fout);
+			public static void main(String[] args) throws Exception {
+				FileOutputStream fout = new FileOutputStream("flypiggie.gif");
+				
+				File[] files = FileUtils.listFilesMatching(new File(args[1]), args[2]);
+				
+				BufferedImage[] images = new BufferedImage[files.length];
+				int[] delays = new int[images.length];
+				
+				for(int i = 0; i < files.length; i++) {
+					FileInputStream fin = new FileInputStream(files[i]);
+					BufferedImage image = javax.imageio.ImageIO.read(fin);
+					images[i] = image;
+					delays[i] = 100;
+					fin.close();
 				}
+
+				GIFTweaker.writeAnimatedGIF(images, delays, fout);
 			}
+		}
 
    We run it like this: `java TestGIFTweaker images  tmp-\d{1,2}\.gif`. The first argument is the folder containing the separate GIF images, and the second argument is an regular expression to select the GIF images to create the animated GIF. Here our frames are named "tmp-00.gif" through "tmp-04.gif" and the output is "flypiggie.gif" as shown below:
 
