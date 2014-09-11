@@ -36,6 +36,8 @@ Here I am going to show some examples of how to use icafe library:
  ![Animated butterfly](https://github.com/dragon66/icafe/raw/master/images/butterfly.gif) 
 ![Butterfly-frame-0](https://github.com/dragon66/icafe/raw/master/images/bufferfly_frame_0.gif)   
 
+
+   We save the split frames by passing in an "ImageWriter" which is an interface for all the "ImageWriter" implementations. This make it possible for us to save the frames in format other than GIF, such as JPEG, TIFF, PNG etc as lone as they are supported by "icafe".
 ***
 * Create animated GIF from a bunch of Java BufferedImage:
 
