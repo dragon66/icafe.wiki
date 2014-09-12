@@ -1,6 +1,6 @@
 Here I am going to show some examples of how to use icafe library:
 
-* Split animated GIF:
+* Split animated GIF
 
      This is how you can split an animated GIF into separate GIF images:
 
@@ -39,7 +39,7 @@ Here I am going to show some examples of how to use icafe library:
 
    We save the split frames by passing in an "ImageWriter" which is an interface for all the "ImageWriter" implementations. This makes it possible for us to save the frames in format other than GIF, such as JPEG, TIFF, PNG etc as long as they are supported by "icafe".
 ***
-* Create animated GIF from a bunch of Java BufferedImage:
+* Create animated GIF from a bunch of Java BufferedImage
 
    It is equally easy to create an animated GIF from a number of Java BufferedImage:
 
@@ -99,3 +99,7 @@ Here I am going to show some examples of how to use icafe library:
    We run `java TestJPEGTweaker images/example.jpg`, the extracted thumbnail is "thumbnail.jpg". Here are the original and extracted thumbnail images:
 
  ![example](https://github.com/dragon66/icafe/raw/master/images/example.jpg) ![thumbnail](https://github.com/dragon66/icafe/raw/master/images/thumbnail.jpg)
+
+
+***
+* Remove EXIF data from JPEG image
