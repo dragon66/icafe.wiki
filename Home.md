@@ -57,7 +57,7 @@ Here I am going to show some examples of how to use icafe library:
 				FileOutputStream fout = new FileOutputStream("flypiggie.gif");
 				
 				File[] files = FileUtils.listFilesMatching(new File(args[1]), args[2]);
-				
+				'
 				BufferedImage[] images = new BufferedImage[files.length];
 				int[] delays = new int[images.length];
 				
@@ -80,3 +80,22 @@ Here I am going to show some examples of how to use icafe library:
  ![piggie-00](https://github.com/dragon66/icafe/raw/master/images/tmp-00.gif) ![flypigge](https://github.com/dragon66/icafe/raw/master/images/flypiggie.gif)   
 
 ***
+* Extract thumbnail image from a JPEG image
+
+   You can extract thumbnail images from JPEG image:
+''
+		import java.io.FileInputStream;
+
+		import cafe.image.jpeg.JPEGTweaker;
+
+		public class TestJPEGTweaker {
+			public static void main(String[] args) throws Exception {
+				FileInputStream fin = new FileInputStream(args[0]);
+				JPEGTweaker.extractExifThumbnail(fin, "thumbnail");
+				fin.close();
+			}	
+		}
+
+   We run `java TestJPEGTweaker images/example.jpg`, the extracted thumbnail is "thumbnail.jpg". Here are the original and extracted thumbnail images:
+
+ ![example](https://github.com/dragon66/icafe/raw/master/images/example.jpg) ![thumbnail](https://github.com/dragon66/icafe/raw/master/images/thumbnail.jpg)
