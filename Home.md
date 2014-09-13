@@ -427,3 +427,5 @@ Here I am going to show some examples of how to use icafe library:
 			Data type: Long
 			Field length: 1
 			Field value: [5084] 
+
+   You can see there are a lot information buried inside this image - apart from camera specifics, it also shows GPS information such as latitude and altitude telling you where this picture was taken making it a privacy hazard.
