@@ -103,3 +103,327 @@ Here I am going to show some examples of how to use icafe library:
 
 ***
 * Remove EXIF data from JPEG image
+   Using JPEGTweaker, it's possible to remove specific APPn segment from a JPEG image (Some of these APPn are essential to JPEG image which should not be safely removed though) among which is APP1 which is also called EXIF data. The data in this JPEG segment is in TIFF IFD(Image File Directory) format. It may contain two IDFs - IFD0 may contain EXIF sub-IFD and GPS sub-IFD while IFD1 is EXIF thumbnail IFD which where we extract thumbnail from. Let see an example image - "sample.jpg" which we used to demonstrate how to extract thumbnail above. The following is part of the dump from "JPEGSnoop" utility of icafe:
+
+       		APP1: EXIF/XMP/ExtendedXMP
+			Byte order: Intel LITTLE_ENDIAN
+			************************************************
+			IFD 0 => offset byte 8
+			Total number of fields: 11
+			Field 0 =>
+			Tag: ImageDescription [Value: 0x010E] (Baseline)
+			Data type: ASCII
+			Field length: 32
+			Field value: 
+			Field 1 =>
+			Tag: Make [Value: 0x010F] (Baseline)
+			Data type: ASCII
+			Field length: 6
+			Field value: Canon
+			Field 2 =>
+			Tag: Model [Value: 0x0110] (Baseline)
+			Data type: ASCII
+			Field length: 24
+			Field value: Canon PowerShot SX20 IS
+			Field 3 =>
+			Tag: Orientation [Value: 0x0112] (Baseline)
+			Data type: Short
+			Field length: 1
+			Field value: [1] TopLeft
+			Field 4 =>
+			Tag: XResolution [Value: 0x011A] (Baseline)
+			Data type: Rational
+			Field length: 1
+			Field value: [180/1]
+			Field 5 =>
+			Tag: YResolution [Value: 0x011B] (Baseline)
+			Data type: Rational
+			Field length: 1
+			Field value: [180/1]
+			Field 6 =>
+			Tag: ResolutionUnit [Value: 0x0128] (Baseline)
+			Data type: Short
+			Field length: 1
+			Field value: [2] Inch
+			Field 7 =>
+			Tag: DateTime [Value: 0x0132] (Baseline)
+			Data type: ASCII
+			Field length: 20
+			Field value: 2010:04:04 08:58:03
+			Field 8 =>
+			Tag: YCbCrPositioning [Value: 0x0213] (Extended)
+			Data type: Short
+			Field length: 1
+			Field value: [2] Cosited
+			Field 9 =>
+			Tag: ExifSubIFD [Value: 0x8769] (Private)
+			Data type: Long
+			Field length: 1
+			Field value: [244] 
+			<<ExifSubIFD: offset byte 130>>
+			-----Total number of fields: 32
+			-----Field 0 =>
+			-----Tag: ExposureTime [Value: 0x829A]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [1/640]
+			-----Field 1 =>
+			-----Tag: FNumber [Value: 0x829D]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [28/10]
+			-----Field 2 =>
+			-----Tag: ISOSpeedRatings [Value: 0x8827]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [160] 
+			-----Field 3 =>
+			-----Tag: ExifVersion [Value: 0x9000]
+			-----Data type: Undefined
+			-----Field length: 4
+			-----Field value: 0221
+			-----Field 4 =>
+			-----Tag: DateTimeOriginal [Value: 0x9003]
+			-----Data type: ASCII
+			-----Field length: 20
+			-----Field value: 2010:04:04 08:58:03
+			-----Field 5 =>
+			-----Tag: DateTimeDigitized [Value: 0x9004]
+			-----Data type: ASCII
+			-----Field length: 20
+			-----Field value: 2010:04:04 08:58:03
+			-----Field 6 =>
+			-----Tag: ComponentConfiguration [Value: 0x9101]
+			-----Data type: Undefined
+			-----Field length: 4
+			-----Field value: [0x01,0x02,0x03,0x00]
+			-----Field 7 =>
+			-----Tag: CompressedBitsPerPixel [Value: 0x9102]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [3/1]
+			-----Field 8 =>
+			-----Tag: ShutterSpeedValue [Value: 0x9201]
+			-----Data type: SRational
+			-----Field length: 1
+			-----Field 9 =>
+			-----Tag: ApertureValue [Value: 0x9202]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [95/32]
+			-----Field 10 =>
+			-----Tag: ExposureBiasValue [Value: 0x9204]
+			-----Data type: SRational
+			-----Field length: 1
+			-----Field 11 =>
+			-----Tag: MaxApertureValue [Value: 0x9205]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [95/32]
+			-----Field 12 =>
+			-----Tag: MeteringMode [Value: 0x9207]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [5] 
+			-----Field 13 =>
+			-----Tag: Flash [Value: 0x9209]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [16] 
+			-----Field 14 =>
+			-----Tag: FocalLength [Value: 0x920A]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [5000/1000]
+			-----Field 15 =>
+			-----Tag: MakerNote [Value: 0x927C]
+			-----Data type: Undefined
+			-----Field length: 2284
+			-----Field value: [0x1B,0x00,0x01 ...]
+			-----Field 16 =>
+			-----Tag: UserComment [Value: 0x9286]
+			-----Data type: Undefined
+			-----Field length: 264
+			-----Field value: [0x00,0x00,0x0000 ...]
+			-----Field 17 =>
+			-----Tag: FlashPixVersion [Value: 0xA000]
+			-----Data type: Undefined
+			-----Field length: 4
+			-----Field value: 0100
+			-----Field 18 =>
+			-----Tag: ColorSpace [Value: 0xA001]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [1] 
+			-----Field 19 =>
+			-----Tag: ExifImageWidth [Value: 0xA002]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [4000] 
+			-----Field 20 =>
+			-----Tag: ExifImageHeight [Value: 0xA003]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [3000] 
+			-----Field 21 =>
+			-----Tag: ExifInteroperabilityOffset [Value: 0xA005]
+			-----Data type: Long
+			-----Field length: 1
+			-----Field value: [3310] 
+			-----<<ExifInteropSubIFD: offset byte 510>>
+			----------Total number of fields: 4
+			----------Field 0 =>
+			----------Tag: InteroperabilityIndex [Value: 0x0001]
+			----------Data type: ASCII
+			----------Field length: 4
+			----------Field value: R98
+			----------Field 1 =>
+			----------Tag: InteroperabilityVersion [Value: 0x0002]
+			----------Data type: Undefined
+			----------Field length: 4
+			----------Field value: [0x30,0x31,0x30,0x30]
+			----------Field 2 =>
+			----------Tag: RelatedImageWidth [Value: 0x1001]
+			----------Data type: Short
+			----------Field length: 1
+			----------Field value: [4000] 
+			----------Field 3 =>
+			----------Tag: RelatedImageLength [Value: 0x1002]
+			----------Data type: Short
+			----------Field length: 1
+			----------Field value: [3000] 
+			-----Field 22 =>
+			-----Tag: FocalPlanXResolution [Value: 0xA20E]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [4000000/244]
+			-----Field 23 =>
+			-----Tag: FocalPlanYResolution [Value: 0xA20F]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [3000000/183]
+			-----Field 24 =>
+			-----Tag: FocalPlanResolutionUnit [Value: 0xA210]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [2] 
+			-----Field 25 =>
+			-----Tag: SensingMethod [Value: 0xA217]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [2] 
+			-----Field 26 =>
+			-----Tag: FileSource [Value: 0xA300]
+			-----Data type: Undefined
+			-----Field length: 1
+			-----Field value: [0x03]
+			-----Field 27 =>
+			-----Tag: CustomRendered [Value: 0xA401]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [0] 
+			-----Field 28 =>
+			-----Tag: ExposureMode [Value: 0xA402]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [0] 
+			-----Field 29 =>
+			-----Tag: WhileBalence [Value: 0xA403]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [0] 
+			-----Field 30 =>
+			-----Tag: DigitalZoomRatio [Value: 0xA404]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [4000/4000]
+			-----Field 31 =>
+			-----Tag: SceneCaptureType [Value: 0xA406]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [0] 
+			Field 10 =>
+			Tag: GPSSubIFD [Value: 0x8825] (Private)
+			Data type: Long
+			Field length: 1
+			Field value: [3364] 
+			<<GPSSubIFD: offset byte 142>>
+			-----Total number of fields: 9
+			-----Field 0 =>
+			-----Tag: GPSVersionID [Value: 0x0000]
+			-----Data type: Byte
+			-----Field length: 4
+			-----Field value: [0x02,0x02,0x00,0x00]
+			-----Field 1 =>
+			-----Tag: GPSLatitudeRef [Value: 0x0001]
+			-----Data type: ASCII
+			-----Field length: 2
+			-----Field value: N
+			-----Field 2 =>
+			-----Tag: GPSLatitude [Value: 0x0002]
+			-----Data type: Rational
+			-----Field length: 3
+			-----Field value: [31/1,11/1,77029/1587]
+			-----Field 3 =>
+			-----Tag: GPSLongitudeRef [Value: 0x0003]
+			-----Data type: ASCII
+			-----Field length: 2
+			-----Field value: W
+			-----Field 4 =>
+			-----Tag: GPSLongitude [Value: 0x0004]
+			-----Data type: Rational
+			-----Field length: 3
+			-----Field value: [7/1,44/1,28024/507]
+			-----Field 5 =>
+			-----Tag: GPSAltitudeRef [Value: 0x0005]
+			-----Data type: Byte
+			-----Field length: 1
+			-----Field value: [0x00]
+			-----Field 6 =>
+			-----Tag: GPSAltitude [Value: 0x0006]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [48350/27]
+			-----Field 7 =>
+			-----Tag: GPSTimeStamp [Value: 0x0007]
+			-----Data type: Rational
+			-----Field length: 3
+			-----Field value: [8/1,58/1,3/1]
+			-----Field 8 =>
+			-----Tag: GPSDateStamp [Value: 0x001D]
+			-----Data type: ASCII
+			-----Field length: 11
+			-----Field value: 2010:04:04
+			************************************************
+			IFD 1 => offset byte 3570
+			Total number of fields: 6
+			Field 0 =>
+			Tag: Compression [Value: 0x0103] (Baseline)
+			Data type: Short
+			Field length: 1
+			Field value: [6] JPEG ('old-style' JPEG)
+			Field 1 =>
+			Tag: XResolution [Value: 0x011A] (Baseline)
+			Data type: Rational
+			Field length: 1
+			Field value: [180/1]
+			Field 2 =>
+			Tag: YResolution [Value: 0x011B] (Baseline)
+			Data type: Rational
+			Field length: 1
+			Field value: [180/1]
+			Field 3 =>
+			Tag: ResolutionUnit [Value: 0x0128] (Baseline)
+			Data type: Short
+			Field length: 1
+			Field value: [2] Inch
+			Field 4 =>
+			Tag: JPEGInterchangeFormat/JpegIFOffset [Value: 0x0201] (Extended)
+			Data type: Long
+			Field length: 1
+			Field value: [3664] 
+			Field 5 =>
+			Tag: JPEGInterchangeFormatLength/JpegIFByteCount [Value: 0x0202] (Extended)
+			Data type: Long
+			Field length: 1
+			Field value: [5084] 
