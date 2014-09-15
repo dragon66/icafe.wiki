@@ -430,7 +430,7 @@ Here I am going to show some examples of how to use icafe library:
 
    You can see there are a lot information buried inside this image - apart from camera specifics, it also shows GPS information such as latitude and altitude telling you where this picture was taken making it a privacy hazard. Now let's remove EXIF from the "example.jpg":
 
-	import java.io.FileInputStream;
+	    import java.io.FileInputStream;
 		import java.io.FileOutputStream;
 		import cafe.image.jpeg.JPEGTweaker;
 
