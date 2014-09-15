@@ -445,3 +445,5 @@ Here I am going to show some examples of how to use icafe library:
 		}
 
    Still as easy as before plus we don't even need to re-compress the original image!
+
+   The above examples are just part of the cool things that "icafe" could do. There are also tools to manipulate PNG and TIFF images. For example, to insert pages into or remove pages from multi-page TIFF images or create multi-page TIFF images from a bunch of Java BufferedImage.
