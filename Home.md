@@ -432,8 +432,6 @@ Here I am going to show some examples of how to use icafe library:
 
 	import java.io.FileInputStream;
 		import java.io.FileOutputStream;
-		import java.text.DateFormat;
-
 		import cafe.image.jpeg.JPEGTweaker;
 
 		public class TestJPEGTweaker {
