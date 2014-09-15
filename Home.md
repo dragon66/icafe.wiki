@@ -444,4 +444,4 @@ Here I am going to show some examples of how to use icafe library:
 			}	
 		}
 
-   Still as easy as before!
+   Still as easy as before plus we don't even need to re-compress the original image!
