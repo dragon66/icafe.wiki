@@ -437,12 +437,14 @@ Here I am going to show some examples of how to use icafe library:
 		public class TestJPEGTweaker {
 			public static void main(String[] args) throws Exception {
 				FileInputStream fin = new FileInputStream(args[0]);
-				FileOutputStream fout = new FileOutputStream("ThumbnailRemoved.jpg");
+				FileOutputStream fout = new FileOutputStream("ExifRemoved.jpg");
 				JPEGTweaker.removeExif(fin, fout);
 				fin.close();
 				fout.close();
 			}	
 		}
+
+   Run like this: `java TestJPEGTweaker images/example.jpg`, the output is "ExifRemoved.jpg" with EXIF information removed.
 
    Still as easy as before plus we don't even need to re-compress the original image!
 
