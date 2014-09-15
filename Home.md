@@ -83,7 +83,7 @@ Here I am going to show some examples of how to use icafe library:
 * Extract thumbnail image from a JPEG image
 
    You can extract thumbnail images from JPEG image:
-''
+
 		import java.io.FileInputStream;
 
 		import cafe.image.jpeg.JPEGTweaker;
