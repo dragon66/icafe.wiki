@@ -431,7 +431,9 @@ Here I am going to show some examples of how to use icafe library:
 			Field length: 1
 			Field value: [5084] 
 
-   You can see there are a lot information buried inside this image - apart from camera specifics, it also shows GPS information such as latitude and altitude telling you where this picture was taken making it a privacy hazard. Now let's remove EXIF from the "example.jpg":
+   You can see there are a lot information buried inside this image - apart from camera specifics, it also shows GPS information such as latitude and altitude telling you where this picture was taken making it a privacy hazard.
+
+   Now let's see how we can remove EXIF from a JPEG image:
 
 	    import java.io.FileInputStream;
 		import java.io.FileOutputStream;
@@ -447,7 +449,7 @@ Here I am going to show some examples of how to use icafe library:
 			}	
 		}
 
-   Run like this: `java TestJPEGTweaker images/example.jpg`, the output is "ExifRemoved.jpg" with EXIF information removed.
+   Run `java TestJPEGTweaker images/example.jpg`, the output is "ExifRemoved.jpg" with EXIF information removed from "example.jpg".
 
    Still as easy as before plus we don't even need to re-compress the original image!
 
