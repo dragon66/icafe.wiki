@@ -103,7 +103,10 @@ Here I am going to show some examples of how to use icafe library:
 
 ***
 * Remove EXIF data from JPEG image
-   Using JPEGTweaker, it's possible to remove specific APPn segment from a JPEG image (Some of these APPn are essential to JPEG image which should not be safely removed though) among which is APP1 which is also called EXIF data. The data in this JPEG segment is in TIFF IFD(Image File Directory) format. It may contain two IDFs - IFD0 may contain EXIF sub-IFD and GPS sub-IFD while IFD1 is EXIF thumbnail IFD which where we extract thumbnail from. Let see an example image - "sample.jpg" which we used to demonstrate how to extract thumbnail above. The following is part of the dump from "JPEGSnoop" utility of icafe:
+
+   Using JPEGTweaker, it's possible to remove EXIF data from JPEG images. EXIF is a format that is a standard for storing interchange information in digital photography image files. Almost all new digital cameras use the EXIF to store information such as shutter speed, exposure compensation, F number, if a flash was used,  date and time the image was taken. Some images may even store GPS information so you can easily see where the images were taken!
+
+   The following is part of the dump from "JPEGSnoop" utility of icafe:
 
        		APP1: EXIF/XMP/ExtendedXMP
 			Byte order: Intel LITTLE_ENDIAN
