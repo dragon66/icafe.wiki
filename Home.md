@@ -452,10 +452,10 @@ Here I am going to show some examples of how to use icafe library:
    Run `java TestJPEGTweaker images/example.jpg`, the output is "ExifRemoved.jpg" with EXIF information removed from "example.jpg".
 
    Still as easy as before plus we don't even need to re-compress the original image! 
-
+***
 * Split multipage TIFF image into separate TIFF images
 
-   The following example shows how you can use "icafe" to split a multipage TIFF image into single page TIFFs WITHOUT JAI - yes, you don't need JAI or any native code to split a multipage TIFF anymore, just pure Java:
+   The following example shows how you can use "icafe" to split a multipage TIFF image into single page TIFFs without ~~JAI~~ - yes, you **don't** need ~~JAI~~ or any native code to split a multipage TIFF anymore, just pure Java:
 
 		import cafe.io.RandomAccessInputStream;
 		import cafe.io.FileCacheRandomAccessInputStream;
