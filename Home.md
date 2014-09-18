@@ -106,7 +106,7 @@ Here I am going to show some examples of how to use icafe library:
 
    Using JPEGTweaker, it's possible to remove EXIF data from JPEG images. EXIF is a format that is a standard for storing interchange information in digital photography image files. Almost all new digital cameras use the EXIF to store information such as shutter speed, exposure compensation, F number, if a flash was used,  date and time the image was taken. Some images may even store GPS information so you can easily see where the images were taken!
 
-   The following is part of the dump from "JPEGSnoop" utility of icafe:
+   The following is part of the EXIF dump of "example.jpg" from "JPEGSnoop" utility:
 
        		APP1: EXIF/XMP/ExtendedXMP
 			Byte order: Intel LITTLE_ENDIAN
