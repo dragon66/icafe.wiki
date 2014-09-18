@@ -455,7 +455,7 @@ Here I am going to show some examples of how to use icafe library:
 
 * Split multipage TIFF image into separate TIFF images
 
-   The following example shows how you can use "icafe" to split a multipage TIFF image into single page TIFFs:
+   The following example shows how you can use "icafe" to split a multipage TIFF image into single page TIFFs WITHOUT JAI - yes, you don't need JAI or any native code to split a multipage TIFF anymore, just pure Java:
 
 		import cafe.io.RandomAccessInputStream;
 		import cafe.io.FileCacheRandomAccessInputStream;
