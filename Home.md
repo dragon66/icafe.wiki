@@ -453,4 +453,23 @@ Here I am going to show some examples of how to use icafe library:
 
    Still as easy as before plus we don't even need to re-compress the original image!
 
-   The above examples are just part of the cool things that "icafe" could do. You can even remove ICC_Profile from or insert ICC_Profile into JPEG images. There are also tools to manipulate PNG and TIFF images. For example, to insert pages into or remove pages from multi-page TIFF images or create multi-page TIFF images from a bunch of Java BufferedImage. 
+   The above examples are just part of the cool things that "icafe" could do. You can even remove ICC_Profile from or insert ICC_Profile into JPEG images. There are also tools to manipulate PNG and TIFF images. For example, to insert pages into or remove pages from multi-page TIFF images or create multi-page TIFF images from a bunch of Java BufferedImage.
+
+* Split multipage TIFF image into separate TIFF images
+
+   The following example shows how you can use "icafe" to split a multipage TIFF image into single page TIFFs:
+
+		import cafe.io.RandomAccessInputStream;
+		import cafe.io.FileCacheRandomAccessInputStream;
+		import cafe.util.FileUtils;
+
+		public class TestTIFFTweaker {
+
+			public static void main(String[] args) throws Exception {
+				RandomAccessInputStream rin = new FileCacheRandomAccessInputStream(new FileInputStream(args[0]));
+				TIFFTweaker.splitPages(rin, FileUtils.getNameWithoutExtension(new File(args[0])));
+				rin.close();
+			}
+		}
+
+   Run "java TestTIFFTweaker images/1.tif", it will split "1.tif" into 6 single page TIFFs named [1_page_#0.tif](https://www.dropbox.com/s/qjgpystqwld5vwe/1_page_%230.tif) through [1_page_#5.tif](https://www.dropbox.com/s/ta41txtzupgiecr/1_page_%235.tif?dl=0). One of the nice thing about this is the splitting process doesn't need to decompress the original image. So it's quick and the resulting images are faithful to the original image.
