@@ -451,9 +451,7 @@ Here I am going to show some examples of how to use icafe library:
 
    Run `java TestJPEGTweaker images/example.jpg`, the output is "ExifRemoved.jpg" with EXIF information removed from "example.jpg".
 
-   Still as easy as before plus we don't even need to re-compress the original image!
-
-   The above examples are just part of the cool things that "icafe" could do. You can even remove ICC_Profile from or insert ICC_Profile into JPEG images. There are also tools to manipulate PNG and TIFF images. For example, to insert pages into or remove pages from multi-page TIFF images or create multi-page TIFF images from a bunch of Java BufferedImage.
+   Still as easy as before plus we don't even need to re-compress the original image! 
 
 * Split multipage TIFF image into separate TIFF images
 
@@ -473,3 +471,5 @@ Here I am going to show some examples of how to use icafe library:
 		}
 
    Run "java TestTIFFTweaker images/1.tif", it will split "1.tif" into 6 single page TIFFs named [1_page_#0.tif](https://www.dropbox.com/s/qjgpystqwld5vwe/1_page_%230.tif) through [1_page_#5.tif](https://www.dropbox.com/s/ta41txtzupgiecr/1_page_%235.tif?dl=0). One of the nice thing about this is the splitting process doesn't need to decompress the original image. So it's quick and the resulting images are faithful to the original image.
+
+   The above examples are just part of the cool things that "icafe" could do. You can even remove ICC_Profile from or insert ICC_Profile into JPEG images; manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images or create multi-page TIFF images from a bunch of Java BufferedImage and lots more!
