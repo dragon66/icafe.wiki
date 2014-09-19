@@ -56,7 +56,7 @@ Here I am going to show some examples of how to use icafe library:
 			public static void main(String[] args) throws Exception {
 				FileOutputStream fout = new FileOutputStream("flypiggie.gif");
 				
-				File[] files = FileUtils.listFilesMatching(new File(args[1]), args[2]);
+				File[] files = FileUtils.listFilesMatching(new File(args[0]), args[1]);
 				'
 				BufferedImage[] images = new BufferedImage[files.length];
 				int[] delays = new int[images.length];
@@ -496,7 +496,7 @@ Here I am going to show some examples of how to use icafe library:
 			public static void main(String[] args) throws Exception {
 				RandomAccessOutputStream rout = new FileCacheRandomAccessOutputStream(new FileOutputStream("multipage.tif"));
 				
-				File[] files = FileUtils.listFilesMatching(new File(args[1]), args[2]);
+				File[] files = FileUtils.listFilesMatching(new File(args[0]), args[1]);
 				BufferedImage[] images = new BufferedImage[files.length];				
 				for(int i = 0; i < files.length; i++) {
 					FileInputStream fin = new FileInputStream(files[i]);
