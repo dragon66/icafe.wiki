@@ -470,6 +470,68 @@ Here I am going to show some examples of how to use icafe library:
 			}
 		}
 
-   Run "java TestTIFFTweaker images/1.tif", it will split "1.tif" into 6 single page TIFFs named [1_page_#0.tif](https://www.dropbox.com/s/qjgpystqwld5vwe/1_page_%230.tif) through [1_page_#5.tif](https://www.dropbox.com/s/ta41txtzupgiecr/1_page_%235.tif?dl=0). One of the nice thing about this is the splitting process doesn't need to decompress the original image. So it's quick and the resulting images are faithful to the original image.
+   Run "java TestTIFFTweaker images/1.tif", it will split "1.tif" into 6 single page TIFFs named [1_page_#0](https://www.dropbox.com/s/qjgpystqwld5vwe/1_page_%230.tif) through [1_page_#5](https://www.dropbox.com/s/ta41txtzupgiecr/1_page_%235.tif?dl=0). One of the nice thing about this is the splitting process doesn't need to decompress the original image. So it's quick and the resulting images are faithful to the original image.
+***
+* Create multipage TIFF image from Java BufferedImages
 
-   The above examples are just part of the cool things that "icafe" could do. You can even remove ICC_Profile from or insert ICC_Profile into JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images or create multi-page TIFF images from a bunch of Java BufferedImage as well. When creating multipage TIFF, different pages can even use different compression method and color bit depth.
+   We can create a multipage TIFF images from a series of Java BufferedImages. We are not interested in how the BufferedImages are created in the first place. In this example, we read existing GIF images using Java imageio, feed them to our familiar "TIFFTweaker" utility, setting some parameters for the underlying "TIFFWriter" like compression type, color depth, whether or not to keep transparency etc., and we are done:
+
+		import java.awt.image.BufferedImage;
+		import java.io.FileInputStream;
+		import java.io.FileOutputStream;
+
+		import cafe.image.core.ImageMeta;
+		import cafe.image.options.TIFFOptions;
+		import cafe.image.tiff.TIFFTweaker;
+		import cafe.image.tiff.TiffFieldEnum.Compression;
+		import cafe.image.writer.TIFFWriter;
+		import cafe.io.FileCacheRandomAccessInputStream;
+		import cafe.io.FileCacheRandomAccessOutputStream;
+		import cafe.io.RandomAccessInputStream;
+		import cafe.io.RandomAccessOutputStream;
+		import cafe.util.FileUtils;
+
+		public class TestTIFFTweaker {
+
+			public static void main(String[] args) throws Exception {
+				RandomAccessOutputStream rout = new FileCacheRandomAccessOutputStream(new FileOutputStream("multipage.tif"));
+				
+				File[] files = FileUtils.listFilesMatching(new File(args[1]), args[2]);
+				BufferedImage[] images = new BufferedImage[files.length];				
+				for(int i = 0; i < files.length; i++) {
+					FileInputStream fin = new FileInputStream(files[i]);
+					BufferedImage image = javax.imageio.ImageIO.read(fin);
+					images[i] = image;
+					fin.close();
+				}				
+				TIFFWriter writer = new TIFFWriter();
+				ImageMeta.ImageMetaBuilder builder = new ImageMeta.ImageMetaBuilder();
+				  
+				TIFFOptions tiffOptions = new TIFFOptions();
+				tiffOptions.setTiffCompression(Compression.LZW);
+				tiffOptions.setApplyPredictor(true);
+				tiffOptions.setDeflateCompressionLevel(6);
+				builder.imageOptions(tiffOptions);
+				
+				ImageMeta[] meta = new ImageMeta[3];
+				meta[0] =  builder.hasAlpha(true).build();
+				
+				tiffOptions = new TIFFOptions(tiffOptions); // Copy constructor		
+				tiffOptions.setTiffCompression(Compression.DEFLATE);
+								
+				meta[1] =  builder.imageOptions(tiffOptions).build();
+				
+				tiffOptions = new TIFFOptions(tiffOptions);				
+				tiffOptions.setTiffCompression(Compression.CCITTFAX4);
+				
+				meta[2] = builder.bilevel(true).imageOptions(tiffOptions).build();
+				
+				TIFFTweaker.writeMultipageTIFF(rout, writer, meta, images);
+
+				rout.close();
+			}
+		}
+
+   Run "java TestTIFFTweaker images tmp-\d{1,2}\.gif". The input images are the same ones used in the example to create animated GIF - the piggies. In this example, we set parameters to control how different pages of the multipage TIFF should be generated: what kind of compression to use, whether to use full color or black and white, to include transparency or not. The result is a 5 page TIFF [piggie](https://www.dropbox.com/s/g4d2w6ipacf1rnf/piggie.tif) with the first and second pages as full color images and compressed using "LZW" and "Deflate". The third through fifth pages are black and white images compressed using "Group4" fax. Besides, the first and second images both have an extra sample channel for alpha, so they are transparent.
+
+   The above examples are just part of the cool things that "icafe" could do. You can even remove ICC_Profile from or insert ICC_Profile into JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
