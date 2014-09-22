@@ -616,6 +616,6 @@ Here I am going to show some examples of how to use icafe library:
 		**********************
 		End of Image
 
-   This also created a new output PNG image "textInserted"![example](https://github.com/dragon66/icafe/raw/master/images/textInserted.png)
+   This also created a new output PNG image "textInserted.png" ![example](https://github.com/dragon66/icafe/raw/master/images/textInserted.png)
 
    The above examples are just part of the cool things that "icafe" could do. You can even remove ICC_Profile from or insert ICC_Profile into JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
