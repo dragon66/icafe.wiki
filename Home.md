@@ -555,6 +555,67 @@ Here I am going to show some examples of how to use icafe library:
 							GIF comment
  
 
-   "icafe" is able to extract from and insert into PNG all the three kinds of textural information. Let's see how we can extract text from a PNG image:
+   "icafe" is able to extract from and insert into PNG all the three kinds of textural information. Let's see an example:
+
+		import java.io.FileInputStream;
+		import java.io.FileOutputStream;
+
+		import cafe.image.png.PNGTweaker;
+		import cafe.image.png.Chunk;
+		import cafe.image.png.ChunkType;
+		import cafe.image.png.TextBuilder;
+
+		public class TestPNGTweaker {
+			public static void main(String[] args) throws Exception {
+				String text = PNGTweaker.read_text_chunks(args[0]);
+				System.out.print(text);
+			   
+				TextBuilder builder = new TextBuilder(ChunkType.ITXT).keyword("Author").text("Wen Yu");
+				Chunk authorChunk = builder.build();
+				builder.keyword("Software").text("PNGTweaker 1.0");
+				Chunk softwareChunk = builder.build();
+				builder.keyword("Copyright").text("Copyright 2014 Wen Yu\nat Actuate Inc.");
+				Chunk copyrightChunk = builder.build();
+				
+				Chunk[] chunks = new Chunk[] {authorChunk, softwareChunk, copyrightChunk};
+		   
+				FileInputStream fi = new FileInputStream(args[0]);
+				FileOutputStream fo = new FileOutputStream("textInserted.png");
+				
+				PNGTweaker.insertChunks(chunks,	fi, fo);
+				
+				fi.close();
+				fo.close();       
+			}
+		}
+
+   Run "java images\ctzn0g04.png", this is the output from official png test "ctzn0g04.png":
+
+		tEXt chunk:
+		Title: PngSuite
+		**********************
+		tEXt chunk:
+		Author: Willem A.J. van Schaik
+		(willem@schaik.com)
+		**********************
+		zTXt chunk:
+		Copyright: Copyright Willem van Schaik, Singapore 1995-96
+		**********************
+		zTXt chunk:
+		Description: A compilation of a set of images created to test the
+		various color-types of the PNG format. Included are
+		black&white, color, paletted, with alpha channel, with
+		transparency formats. All bit-depths allowed according
+		to the spec are present.
+		**********************
+		zTXt chunk:
+		Software: Created on a NeXTstation color using "pnmtopng".
+		**********************
+		zTXt chunk:
+		Disclaimer: Freeware.
+		**********************
+		End of Image
+
+   This also created a new output PNG image "textInserted"![example](https://github.com/dragon66/icafe/raw/master/images/textInserted.png)
 
    The above examples are just part of the cool things that "icafe" could do. You can even remove ICC_Profile from or insert ICC_Profile into JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
