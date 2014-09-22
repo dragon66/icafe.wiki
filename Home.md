@@ -534,4 +534,25 @@ Here I am going to show some examples of how to use icafe library:
 
    Run "java TestTIFFTweaker images tmp-\d{1,2}\.gif". The input images are the same ones used in the example to create animated GIF - the piggies. In this example, we set parameters to control how different pages of the multipage TIFF should be generated: what kind of compression to use, whether to use full color or black and white, to include transparency or not. The result is a 5 page TIFF [piggie](https://www.dropbox.com/s/g4d2w6ipacf1rnf/piggie.tif) with the first and second pages as full color images and compressed using "LZW" and "Deflate". The third through fifth pages are black and white images compressed using "Group4" fax. Besides, the first and second images both have an extra sample channel for alpha, so they are transparent.
 
+***
+* Obtain text information embedded in PNG
+   Quoting PNG 1.2 specification:
+
+   > The iTXt, tEXt, and zTXt chunks are used for conveying textual information associated with the image. This specification refers to them generically as "text chunks".
+
+   > Each of the text chunks contains as its first field a keyword that indicates the type of information represented by the text string. The following keywords are predefined and should be used where appropriate:
+
+		   Title            Short (one line) title or caption for image
+		   Author           Name of image's creator
+		   Description      Description of image (possibly long)
+		   Copyright        Copyright notice
+		   Creation Time    Time of original image creation
+		   Software         Software used to create the image
+		   Disclaimer       Legal disclaimer
+		   Warning          Warning of nature of content
+		   Source           Device used to create the image
+		   Comment          Miscellaneous comment; conversion from
+							GIF comment
+ 
+
    The above examples are just part of the cool things that "icafe" could do. You can even remove ICC_Profile from or insert ICC_Profile into JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
