@@ -1,4 +1,99 @@
-* Read images using "icafe"
+* Read and write images using "icafe"
 
-   "ICAFE" support reading for GIF, BMP, PNG, PCX, and TGA image formats. Reading for JPEG and TIFF is in progress. Compared with writing image, reading is of low priority for me. There are two reasons for this: first Java ImageIO already has read support for most of the common image formats except for TIFF; second, I have found over time I need more control over how images are written. Anyway, reading with "icafe" is as easy as Java ImageIO. Let's look at an example:
+   "ICAFE" support reading for GIF, BMP, PNG, PCX, and TGA image formats and writing for GIF, PNG, TIFF, JPEG, BMP. Reading for JPEG and TIFF is in progress. Compared with writing image, reading is of low priority for me. There are two reasons for this: first Java ImageIO already has read support for most of the common image formats except for TIFF; second, I have found over time I need more control over how images are written. Anyway, reading with "icafe" is as easy as Java ImageIO while writing with "icafe", you have enough control over a lot of things like image color depth, compression method, color space, whether or not to include ICC_Profile, what kind of pre-processing filter, predictor to apply before data compression, whether or not dither should be applied and the threshold for dither etc. Let's look at an example:
 
+		import java.awt.event.WindowAdapter;
+		import java.awt.event.WindowEvent;
+		import java.awt.image.BufferedImage;
+		import java.io.FileOutputStream;
+
+		import javax.swing.ImageIcon;
+		import javax.swing.JFrame;
+		import javax.swing.JLabel;
+		import javax.swing.JScrollPane;
+
+		import cafe.image.ImageIO;
+		import cafe.image.core.ImageMeta;
+		import cafe.image.core.ImageType;
+		import cafe.image.options.JPEGOptions;
+		import cafe.image.options.PNGOptions;
+		import cafe.image.options.TIFFOptions;
+		import cafe.image.png.Filter;
+		import cafe.image.tiff.TiffFieldEnum.PhotoMetric;
+		import cafe.image.tiff.TiffFieldEnum.Compression;
+		import cafe.image.writer.ImageWriter;
+
+
+		public class TestImageIO {
+
+			 public static void main(String args[]) throws Exception
+			 {
+				  long t1 = System.currentTimeMillis();
+				  BufferedImage img = ImageIO.read(args[0]);
+				  long t2 = System.currentTimeMillis();
+				
+				  System.out.println("decoding time "+(t2-t1)+"ms");
+					
+				  final JFrame jframe = new JFrame("Image Reader");
+
+				  jframe.addWindowListener(new WindowAdapter(){
+					  public void windowClosing(WindowEvent evt)
+					  {
+						  jframe.dispose();
+						  System.exit(0);
+					  }
+				  });
+				  
+				  ImageType imageType = ImageType.JPG;
+				  
+				  FileOutputStream fo = new FileOutputStream("NEW." + imageType.getExtension());
+						
+				  ImageWriter writer = ImageIO.getWriter(imageType);
+				
+				  ImageMeta.ImageMetaBuilder builder = new ImageMeta.ImageMetaBuilder();
+				  
+				  switch(imageType) {
+					case TIFF:// Set TIFF-specific options
+						 TIFFOptions tiffOptions = new TIFFOptions();
+						 tiffOptions.setApplyPredictor(true);
+						 tiffOptions.setTiffCompression(Compression.JPG);
+						 tiffOptions.setJPEGQuality(60);
+						 tiffOptions.setPhotoMetric(PhotoMetric.SEPARATED);
+						 tiffOptions.setWriteICCProfile(true);
+						 builder.imageOptions(tiffOptions);
+						 break;
+					case PNG:
+						PNGOptions pngOptions = new PNGOptions();
+						pngOptions.setApplyAdaptiveFilter(true);
+						pngOptions.setCompressionLevel(6);
+						pngOptions.setFilterType(Filter.NONE);
+						builder.imageOptions(pngOptions);
+						break;
+					case JPG:
+						JPEGOptions jpegOptions = new JPEGOptions();
+						jpegOptions.setQuality(60);
+						jpegOptions.setColorSpace(JPEGOptions.COLOR_SPACE_YCCK);
+						jpegOptions.setWriteICCProfile(true);
+						builder.imageOptions(jpegOptions);
+						break;
+					default:
+				  }
+				  
+				  writer.setImageMeta(builder.grayscale(true).build());
+				  
+				  t1 = System.currentTimeMillis();
+				  writer.write(img, fo);
+				  t2 = System.currentTimeMillis();
+				
+				  fo.close();
+				
+				  System.out.println(imageType + " writer "+ "(encoding time "+(t2-t1)+"ms)");
+				
+				  JLabel theLabel = new JLabel(new ImageIcon(img));
+				  jframe.getContentPane().add(new JScrollPane(theLabel));
+				  jframe.setSize(400,400);
+				  jframe.setVisible(true);
+			 }
+		}
+
+   In the above example, we read an image the same way Java ImageIO does except we are using "icafe" ImageIO instead of Java ImageIO. The image types are automatically detected by reading the first 4 bytes of the input stream and compare with known image magic numbers. If the image type to be read is known before hand, we can grab the image writer using `ImageIO.getWriter(ImageType)` directly and call it's `read()` method, this will be more efficient.
