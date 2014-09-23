@@ -96,4 +96,4 @@
 			 }
 		}
 
-   In the above example, we read an image the same way Java ImageIO does except we are using "icafe" ImageIO instead of Java ImageIO. The image types are automatically detected by reading the first 4 bytes of the input stream and compare with known image magic numbers. If the image type to be read is known before hand, we can grab the image writer using `ImageIO.getWriter(ImageType)` directly and call it's `read()` method, this will be more efficient.
+   In the above example, we read an image the same way Java ImageIO does except we are using "icafe" ImageIO instead of Java ImageIO. The image types are automatically detected by reading the first 4 bytes of the input stream and compare with known image magic numbers. If the image type to be read is known before hand, we can grab the image writer using `ImageIO.getWriter(ImageType)` directly and call it's `read(InputStream)` method, this will be more efficient.
