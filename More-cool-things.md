@@ -113,3 +113,4 @@
 		decoding time 61ms
 		Jpeg writer (encoding time 162ms)
 
+   along with the created YCCK JPEG image ""
