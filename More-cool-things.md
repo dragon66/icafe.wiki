@@ -97,4 +97,19 @@
 		}
 
    In the above example, we read an image the same way Java ImageIO does except we are using "icafe" ImageIO instead of Java ImageIO. The image types are automatically detected by reading the first 4 bytes of the input stream and compare with known image magic numbers. If the image type to be read is known before hand, we can grab the image writer using `ImageIO.getWriter(ImageType)` directly and call it's `read(InputStream)` method, this will be more efficient.
-  When writing image, we already know the image type we are going to use, so we ask `ImageIO` to create corresponding `ImageWriter` for us first, then we build an `ImageMeta` using "ImageMetaBuilder" to set parameters for the writer. There are common parameters we can set on `ImageMeta` and image specific "ImageOptions" which we can set as a whole on `ImageMeta`. In the example above, we create a JPEG image, set quality to 60, using YCCK color space and include an ICC_Profile as well. 
+  When writing image, we already know the image type we are going to use, so we ask `ImageIO` to create corresponding `ImageWriter` for us first, then we build an `ImageMeta` using "ImageMetaBuilder" to set parameters for the writer. There are common parameters we can set on `ImageMeta` and image specific "ImageOptions" which we can set as a whole on `ImageMeta`. In the example above, we create a JPEG image, set quality to 60, using YCCK color space and include an ICC_Profile as well.
+
+   We run the above example "java images\butterfly.png" which prints out the following information:
+
+		--- PNG IMAGE INFO ---
+		image width: 398
+		image height: 249
+		image bit depth: 8
+		Image color type: 6 - True-color-with-alpha: each pixel is an R,G,B triple, followed by an alpha sample.
+		image compression: 0 - Deflate/inflate compression with a 32K sliding window
+		image filter method: 0 - Adaptive filtering with five basic filter types
+		image interlace method: 0 - No interlace
+		--- END PNG IMAGE INFO ---
+		decoding time 61ms
+		Jpeg writer (encoding time 162ms)
+
