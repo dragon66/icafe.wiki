@@ -113,4 +113,4 @@
 		decoding time 61ms
 		Jpeg writer (encoding time 162ms)
 
-   along with the created YCCK JPEG image ""
+   along with the created YCCK JPEG image "ycckButterfly.jpg" ![example](https://github.com/dragon66/icafe/raw/master/images/ycckButterfly.jpg)
