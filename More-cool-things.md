@@ -134,7 +134,7 @@
 
 "Saved GIF image with dither - withDither.gif" ![example](https://github.com/dragon66/icafe/raw/master/images/withDither.gif)
 
-   As you see, using "icafe", even when saved as GIF image, the quality is great.
+   As you see, using "icafe", even when saved as GIF image, the quality is great!
  
 ***
 
