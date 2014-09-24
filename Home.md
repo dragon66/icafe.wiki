@@ -616,4 +616,9 @@ Here I am going to show some examples of how to use icafe library:
 		**********************
 		End of Image
 
-   This also created a new output PNG image "textInserted.png" ![example](https://github.com/dragon66/icafe/raw/master/images/textInserted.png)   
+   This also created a new output PNG image "textInserted.png" ![example](https://github.com/dragon66/icafe/raw/master/images/textInserted.png)  
+
+   **Note:** here are some useful tools to cross check while using "icafe" library:
+   * "tweakpng" - for PNG images
+   * "JPEGsnoop" - for JPEG images
+   * "AsTiffTagViewer" - for TIFF images
