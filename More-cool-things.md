@@ -79,7 +79,7 @@
 					default:
 				  }
 				  
-				  writer.setImageMeta(builder.grayscale(true).build());
+				  writer.setImageMeta(builder.build());
 				  
 				  t1 = System.currentTimeMillis();
 				  writer.write(img, fo);
