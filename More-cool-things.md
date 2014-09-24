@@ -122,4 +122,8 @@
 
    The color quantization used by "icafe" however is the old "population algorithm" or "population method", which essentially constructs a histogram of equal-sized ranges and assigns colors to the ranges containing the most points. Two reasons for this choice: first, no method I tried will produce ideal result without combining with some kind of dither process (except for NeuQuant which most of the time creates great quality output but extremely slow to make it feasible for simple image IO); second, the "population algorithm" "icafe" used tends to be very fast and when combined with inverse color map implementation and Floyd Steinberg error diffusion dither process produces excellent quality images especially for large dimension ones. 
 
+   Now, let's see the result:
+"Original image - stonehouse.png" ![example](https://github.com/dragon66/icafe/raw/master/images/stonehouse.png)
+"Save GIF image without dither - noDither.gif" ![example](https://github.com/dragon66/icafe/raw/master/images/noDither.gif)
+"Saved GIF image with dither - withDither.gif" ![example](https://github.com/dragon66/icafe/raw/master/images/withDither.gif)
    The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
