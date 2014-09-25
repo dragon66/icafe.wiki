@@ -2,7 +2,7 @@
 
    "ICAFE" support reading for GIF, BMP, PNG, PCX, and TGA image formats and writing for GIF, PNG, TIFF, JPEG, BMP. Reading for JPEG and TIFF is in progress. Compared with writing image, reading is of low priority for me. There are two reasons for this: first Java ImageIO already has read support for most of the common image formats except for TIFF; second, I have found over time I need more control over how images are written.
 
-   Anyway, reading with "icafe" is as easy as Java ImageIO while writing with "icafe", you have enough control over a lot of things like image color depth, compression method, color space, whether or not to include ICC_Profile, what kind of pre-processing filter, predictor to apply before data compression, whether or not dither should be applied and the threshold for dither etc. Let's look at an example:
+   Anyway, reading with "icafe" is as easy as using Java ImageIO while writing with "icafe", you have enough control over a lot of things like image color depth, compression method, color space, whether or not to include ICC_Profile, what kind of pre-processing filter, predictor to apply before data compression, whether or not dither should be applied and the threshold for dither etc. Let's look at an example:
 
 		import java.awt.event.WindowAdapter;
 		import java.awt.event.WindowEvent;
@@ -124,13 +124,13 @@
 
    The most popular algorithm by far for color quantization is the median cut algorithm. A more modern popular method is clustering using octrees. The NeuQuant Neural-Net image quantization algorithm is a replacement for the common Median Cut algorithm. It is a high quality but **slow** algorithm.
 
-   The color quantization used by "icafe" however is the old "population algorithm" or "population method", which essentially constructs a histogram of equal-sized ranges and assigns colors to the ranges containing the most points. Two reasons for this choice: first, no method I tried will produce ideal result without combining with some kind of dither process (except for NeuQuant which most of the time creates great quality output but extremely slow to make it feasible for simple image IO); second, the "population algorithm" "icafe" used tends to be very fast and when combined with inverse color map implementation and Floyd Steinberg error diffusion dither process produces excellent quality images especially for large dimension ones. 
+   The color quantization used by "icafe" however is the old "population algorithm" or "population method", which essentially constructs a histogram of equal-sized ranges and assigns colors to the ranges containing the most points. Two reasons for this choice: first, no method I tried will produce ideal result without combining with some kind of dither process (except for NeuQuant which most of the time creates great quality output but too slow to make it feasible for simple image IO); second, the "population algorithm" "icafe" used tends to be very fast and when combined with inverse color map implementation and Floyd Steinberg error diffusion dither process produces excellent quality images especially for large dimension ones. 
 
    Now, let's see the result:
 
 "Original image - stonehouse.png" ![example](https://github.com/dragon66/icafe/raw/master/images/stonehouse.png)
 
-"Save GIF image without dither - noDither.gif" ![example](https://github.com/dragon66/icafe/raw/master/images/noDither.gif)
+"Saved GIF image without dither - noDither.gif" ![example](https://github.com/dragon66/icafe/raw/master/images/noDither.gif)
 
 "Saved GIF image with dither - withDither.gif" ![example](https://github.com/dragon66/icafe/raw/master/images/withDither.gif)
 
