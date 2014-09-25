@@ -623,3 +623,5 @@ Here I am going to show some examples of how to use icafe library:
    * "tweakpng" - for PNG images
    * "JPEGsnoop" - for JPEG images
    * "AsTiffTagViewer" - for TIFF images
+
+[More cool things](https://github.com/dragon66/icafe/wiki/More-cool-things)
