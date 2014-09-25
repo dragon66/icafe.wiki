@@ -536,6 +536,7 @@ Here I am going to show some examples of how to use icafe library:
 
 ***
 * Obtain text information embedded in PNG
+
    Quoting PNG 1.2 specification:
 
    > The iTXt, tEXt, and zTXt chunks are used for conveying textual information associated with the image. This specification refers to them generically as "text chunks".
