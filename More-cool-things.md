@@ -99,6 +99,7 @@
 		}
 
    In the above example, we read an image the same way Java ImageIO does except we are using "icafe" ImageIO instead of Java ImageIO. The image types are automatically detected by reading the first 4 bytes of the input stream and compare with known image magic numbers. If the image type to be read is known before hand, we can grab the image reader using `ImageIO.getReader(ImageType)` directly and call it's `read(InputStream)` method, this will be more efficient.
+
   When writing image, we already know the image type we are going to use, so we ask `ImageIO` to create corresponding `ImageWriter` for us first, then we build an `ImageMeta` using "ImageMetaBuilder" to set parameters for the writer. There are common parameters we can set on `ImageMeta` and image specific "ImageOptions" which we can set as a whole on `ImageMeta`. In the example above, we create a JPEG image, set quality to 60, using YCCK color space and include an ICC_Profile as well.
 
    We run the above example "java images\butterfly.png" which prints out the following information:
