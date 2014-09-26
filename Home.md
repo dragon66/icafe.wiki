@@ -1,4 +1,4 @@
-Here I am going to show some examples of how to use icafe library:
+Here I am going to show some examples of how to use "icafe" library:
 
 * Split animated GIF
 
