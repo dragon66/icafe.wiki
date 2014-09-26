@@ -145,6 +145,43 @@
 * "In place" TIFF image manipulation
    
    Albeit limited, "icafe" could even do some "in place" TIFF image manipulation. The "TIFFImage" class is a simple wrapper for a TIFF image either single or multipage TIFF. It has methods to add to or remove fields from certain page of a TIFF image. Here is an example to insert a "DateTime" field to the last page of a multipage TIFF:
+		import java.io.FileInputStream;
+		import java.io.FileOutputStream;
+		import java.io.IOException;
+		import java.text.DateFormat;
+		import java.text.SimpleDateFormat;
+		import java.util.Date;
 
+		import cafe.image.tiff.ASCIIField;
+		import cafe.image.tiff.TIFFImage;
+		import cafe.image.tiff.TiffField;
+		import cafe.image.tiff.TiffTag;
+		import cafe.io.FileCacheRandomAccessInputStream;
+		import cafe.io.FileCacheRandomAccessOutputStream;
+		import cafe.io.RandomAccessInputStream;
+		import cafe.io.RandomAccessOutputStream;
+
+		public class TestTIFFImage {
+			// Test manipulate TIFF image
+			public static void main(String[] args) throws IOException {
+				FileInputStream fin = new FileInputStream(args[0]);
+				RandomAccessInputStream rin = new FileCacheRandomAccessInputStream(fin);
+				FileOutputStream fout = new FileOutputStream("NEW.tif");
+				RandomAccessOutputStream rout = new FileCacheRandomAccessOutputStream(fout);
+				TIFFImage tiffImage = new TIFFImage(rin, rout);
+				int numOfPages = tiffImage.getNumOfPages();
+				tiffImage.setWorkingPage(numOfPages - 1); // Add something to the last page
+				DateFormat formatter = new SimpleDateFormat("yyyy:MM:dd HH:mm:ss z");
+				TiffField<?> tiffField = new ASCIIField(TiffTag.DATETIME.getValue(), formatter.format(new Date()) + '\0');
+				tiffImage.addField(tiffField);
+				tiffImage.write();
+				rin.close(); // Release resources
+				rout.close(); // Release resources
+				fin.close(); // We need to close the stream explicitly since neither input 
+				fout.close(); // nor output random stream closes the underlying stream
+			}
+		}
+
+   In the above example, we create a "TIFFImage", pass in a "RandomInputStream" which is used to read the input TIFF image and a "RandomOutputStream" which is used to save as a new TIFF. We first retrieve the number of pages for the input TIFF and set the working page to the last page of it. We then create a "DateTime" field and add to the current working page. Finally we save the new "TIFFImage" as "NEW.tif". If you open the resulting page with a TIFF tool like "AsTiffTagViewer", you will find the "DateTime" field on the last page of the image.
 
    The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
