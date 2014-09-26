@@ -186,3 +186,5 @@
    In the above example, we create a "TIFFImage", pass in a "RandomInputStream" which is used to read the input TIFF image and a "RandomOutputStream" which is used to save as a new TIFF. We first retrieve the number of pages for the input TIFF and set the working page to the last page of it. We then create a "DateTime" field and add to the current working page. Finally we save the new "TIFFImage" as "NEW.tif". If you open the resulting page with a TIFF tool like "AsTiffTagViewer", you will find the "DateTime" field on the last page of the image.
 
    The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
+
+***
