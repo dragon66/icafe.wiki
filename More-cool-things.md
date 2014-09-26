@@ -145,6 +145,7 @@
 * "In place" TIFF image manipulation
    
    Albeit limited, "icafe" could even do some "in place" TIFF image manipulation. The "TIFFImage" class is a simple wrapper for a TIFF image either single or multipage TIFF. It has methods to add to or remove fields from certain page of a TIFF image. Here is an example to insert a "DateTime" field to the last page of a multipage TIFF:
+
 		import java.io.FileInputStream;
 		import java.io.FileOutputStream;
 		import java.io.IOException;
