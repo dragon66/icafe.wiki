@@ -142,5 +142,9 @@
    As you see, using "icafe", even when saved as GIF image, the quality is great!
  
 ***
+* "In place" TIFF image manipulation
+   
+   Albeit limited, "icafe" could even do some "in place" TIFF image manipulation. The "TIFFImage" class is a simple wrapper for a TIFF image either single or multipage TIFF. It has methods to add to or remove fields from certain page of a TIFF image. Here is an example to insert a "DateTime" field to the last page of a multipage TIFF:
+
 
    The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
