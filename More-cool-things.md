@@ -188,6 +188,8 @@
 ***
 * Extract ICC_Profile from JPEG
 
+   This is an example showing how to extract and show ICC_Profile information:
+
 		import java.io.FileInputStream;
 
 		import cafe.image.jpeg.JPEGTweaker;
@@ -202,5 +204,47 @@
 				fin.close();
 			}
 		}
+
+   Run "java images\exif-jpeg-thumbnail-sony-dsc-p150-inverted-colors.jpg" will produce the following output:
+
+		*** Start of ICC_Profile Header ***
+		Profile Size: 7261
+		CMM Type: Lino
+		Version: 2.10
+		Profile/Device Class: 'mntr': display devices - CRTs and LCDs
+		Color Space: RGB 
+		PCS: XYZ 
+		Date Created: 1998/2/9, 6:49:0
+		Profile File Signature: acsp
+		Primary Platform Signature: MSFT
+		Flags: not embedded, used independently
+		Device Manufacturer: IEC 
+		Device Model: sRGB
+		Device Attributes: reflective, glossy, positive, color
+		Rendering Intent: perceptual
+		PCS Illuminant: X = 0.9642029, Y = 1.0, Z = 0.8249054
+		Profile Creator: HP  
+		Profile ID: [0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00]
+		*** End of ICC_Profile Header ***
+		*** Start of ICC_Profile Tag Table ***
+		Tag Count: 17
+		Tag# 0, Tag Name: UNKNOWN (UnknownTag), Data Offset: 515, Data Length: 20
+		Tag# 1, Tag Name: bTRC (blueTRCTag), Data Offset: 5201, Data Length: 2060
+		Tag# 2, Tag Name: bXYZ (blueMatrixColumnTag), Data Offset: 575, Data Length: 20
+		Tag# 3, Tag Name: cprt (copyrightTag), Data Offset: 336, Data Length: 51
+		Tag# 4, Tag Name: desc (profileDescriptionTag), Data Offset: 387, Data Length: 108
+		Tag# 5, Tag Name: dmdd (deviceModelDescTag), Data Offset: 707, Data Length: 136
+		Tag# 6, Tag Name: dmnd (deviceMfgDescTag), Data Offset: 595, Data Length: 112
+		Tag# 7, Tag Name: gTRC (greenTRCTag), Data Offset: 3141, Data Length: 2060
+		Tag# 8, Tag Name: gXYZ (greenMatrixColumnTag), Data Offset: 555, Data Length: 20
+		Tag# 9, Tag Name: lumi (luminanceTag), Data Offset: 1013, Data Length: 20
+		Tag# 10, Tag Name: meas (measurementTag), Data Offset: 1033, Data Length: 36
+		Tag# 11, Tag Name: rTRC (redTRCTag), Data Offset: 1081, Data Length: 2060
+		Tag# 12, Tag Name: rXYZ (redMatrixColumnTag), Data Offset: 535, Data Length: 20
+		Tag# 13, Tag Name: tech (technologyTag), Data Offset: 1069, Data Length: 12
+		Tag# 14, Tag Name: view (viewingConditionsTag), Data Offset: 977, Data Length: 36
+		Tag# 15, Tag Name: vued (viewingCondDescTag), Data Offset: 843, Data Length: 134
+		Tag# 16, Tag Name: wtpt (mediaWhitePointTag), Data Offset: 495, Data Length: 20
+		*** End of ICC_Profile Tag Table ***
 
    The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
