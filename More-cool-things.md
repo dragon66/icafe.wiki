@@ -188,4 +188,19 @@
 ***
 * Extract ICC_Profile from JPEG
 
+		import java.io.FileInputStream;
+
+		import cafe.image.jpeg.JPEGTweaker;
+		import cafe.image.meta.icc.ICCProfile;
+
+		public class TestJPEGTweaker {
+			public static void main(String[] args) throws Exception {
+				FileInputStream fin = new FileInputStream(args[0]);
+				ICCProfile profile = JPEGTweaker.getICCProfile(fin);
+				if(profile != null)
+					JPEGTweaker.showICCProfile(profile);
+				fin.close();
+			}
+		}
+
    The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
