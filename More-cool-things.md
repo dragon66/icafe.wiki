@@ -207,7 +207,7 @@
 
    Run "java images\exif-jpeg-thumbnail-sony-dsc-p150-inverted-colors.jpg" will produce the following output:
 
-				*** Start of ICC_Profile Header ***
+		*** Start of ICC_Profile Header ***
 		Profile Size: 7261
 		CMM Type: Lino
 		Version: 2.10
