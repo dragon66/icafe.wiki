@@ -207,7 +207,7 @@
 
    Run "java images\exif-jpeg-thumbnail-sony-dsc-p150-inverted-colors.jpg" will produce the following output:
 
-		*** Start of ICC_Profile Header ***
+				*** Start of ICC_Profile Header ***
 		Profile Size: 7261
 		CMM Type: Lino
 		Version: 2.10
@@ -228,9 +228,9 @@
 		*** End of ICC_Profile Header ***
 		*** Start of ICC_Profile Tag Table ***
 		Tag Count: 17
-		Tag# 0, Tag Name: UNKNOWN (UnknownTag), Data Offset: 515, Data Length: 20
-		Tag# 1, Tag Name: bTRC (blueTRCTag), Data Offset: 5201, Data Length: 2060
-		Tag# 2, Tag Name: bXYZ (blueMatrixColumnTag), Data Offset: 575, Data Length: 20
+		Tag# 0, Tag Name: bTRC (blueTRCTag), Data Offset: 5201, Data Length: 2060
+		Tag# 1, Tag Name: bXYZ (blueMatrixColumnTag), Data Offset: 575, Data Length: 20
+		Tag# 2, Tag Name: BKPT (mediaBlackPointTag), Data Offset: 515, Data Length: 20
 		Tag# 3, Tag Name: cprt (copyrightTag), Data Offset: 336, Data Length: 51
 		Tag# 4, Tag Name: desc (profileDescriptionTag), Data Offset: 387, Data Length: 108
 		Tag# 5, Tag Name: dmdd (deviceModelDescTag), Data Offset: 707, Data Length: 136
