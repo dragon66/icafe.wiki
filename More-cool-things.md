@@ -247,8 +247,6 @@
 		Tag# 16, Tag Name: wtpt (mediaWhitePointTag), Data Offset: 495, Data Length: 20
 		*** End of ICC_Profile Tag Table ***
 
-   The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
-
 ***
 * Obtain text information embedded in PNG
 
@@ -332,4 +330,8 @@
 		**********************
 		End of Image
 
-   This also created a new output PNG image "textInserted.png" ![example](https://github.com/dragon66/icafe/raw/master/images/textInserted.png)  
+   This also created a new output PNG image "textInserted.png" ![example](https://github.com/dragon66/icafe/raw/master/images/textInserted.png)
+
+
+   The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
+***
