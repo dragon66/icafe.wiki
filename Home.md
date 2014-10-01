@@ -105,6 +105,58 @@ Here I am going to show some examples of how to use "icafe" library:
   
    With "icafe", We can also insert an EXIF thumbnail image into a JPEG image. This is an on-going function given the complexity of the EXIF data structure. An interesting thing is the thumbnail of a JPEG image is **NOT** necessarily the same content as the main image itself depending on the image manipulation software that was used to create the edited JPEG. Now let's see what this means by inserting a thumbnail resized from a different image to an existing image.
 
+		import java.util.Date;
+
+		import cafe.image.jpeg.JPEGTweaker;
+		import cafe.image.meta.exif.Exif;
+		import cafe.image.meta.exif.ExifTag;
+		import cafe.image.tiff.ASCIIField;
+		import cafe.image.tiff.IFD;
+		import cafe.image.tiff.RationalField;
+		import cafe.image.tiff.ShortField;
+		import cafe.image.tiff.TiffField;
+		import cafe.image.tiff.UndefinedField;
+
+		public class TestThumbnail {
+			public static void main(String[] args) throws Exception {
+				FileInputStream fin = new FileInputStream(args[0]);
+				FileOutputStream fout = new FileOutputStream("thumbnailAdded.jpg");
+				JPEGTweaker.insertExif(fin, fout, populateExif());
+				fin.close();
+				fout.close();
+			}
+			
+			// This method is for testing only
+			private static Exif populateExif() throws Exception {
+				// Create an EXIF wrapper
+				Exif exif = new Exif(Exif.EXIF_FLAVOR_JPG);		
+				// ExifSubIFD
+				IFD exifSubIFD = new IFD();		
+				DateFormat formatter = new SimpleDateFormat("yyyy:MM:dd HH:mm:ss");
+				TiffField<?> tiffField = new RationalField(ExifTag.EXPOSURE_TIME.getValue(), new int[] {10, 600});
+				exifSubIFD.addField(tiffField);
+				tiffField = new RationalField(ExifTag.FNUMBER.getValue(), new int[] {49, 10});
+				exifSubIFD.addField(tiffField);
+				tiffField = new ShortField(ExifTag.ISO_SPEED_RATINGS.getValue(), new short[]{273});
+				exifSubIFD.addField(tiffField);
+				//All four bytes should be interpreted as ASCII values - represents [0220]
+				tiffField = new UndefinedField(ExifTag.EXIF_VERSION.getValue(), new byte[]{48, 50, 50, 48});
+				exifSubIFD.addField(tiffField);
+				tiffField = new ASCIIField(ExifTag.DATE_TIME_ORIGINAL.getValue(), formatter.format(new Date()) + '\0');
+				exifSubIFD.addField(tiffField);
+				tiffField = new ASCIIField(ExifTag.DATE_TIME_DIGITIZED.getValue(), formatter.format(new Date()) + '\0');
+				exifSubIFD.addField(tiffField);
+				tiffField = new RationalField(ExifTag.FOCAL_LENGTH.getValue(), new int[] {240, 10});
+				exifSubIFD.addField(tiffField);
+				// Insert ExifSubIFD
+				exif.addExif(exifSubIFD);
+				// Insert ThumbNailIFD
+				// If don't provide thumbnail image, it will be created later from the input stream
+				exif.addThumbnail(javax.imageio.ImageIO.read(new FileInputStream("images/exif_thumbnail.jpg"))); 
+					
+				return exif;
+			}
+		}
 
 
 ***
