@@ -599,90 +599,6 @@ Here I am going to show some examples of how to use "icafe" library:
 
    Run "java TestTIFFTweaker images tmp-\d{1,2}\.gif". The input images are the same ones used in the example to create animated GIF - the piggies. In this example, we set parameters to control how different pages of the multipage TIFF should be generated: what kind of compression to use, whether to use full color or black and white, to include transparency or not. The result is a 5 page TIFF [piggie](https://www.dropbox.com/s/g4d2w6ipacf1rnf/piggie.tif) with the first and second pages as full color images and compressed using "LZW" and "Deflate". The third through fifth pages are black and white images compressed using "Group4" fax. Besides, the first and second images both have an extra sample channel for alpha, so they are transparent.
 
-***
-* Obtain text information embedded in PNG
-
-   Quoting PNG 1.2 specification:
-
-   > The iTXt, tEXt, and zTXt chunks are used for conveying textual information associated with the image. This specification refers to them generically as "text chunks".
-
-   > Each of the text chunks contains as its first field a keyword that indicates the type of information represented by the text string. The following keywords are predefined and should be used where appropriate:
-
-		   Title            Short (one line) title or caption for image
-		   Author           Name of image's creator
-		   Description      Description of image (possibly long)
-		   Copyright        Copyright notice
-		   Creation Time    Time of original image creation
-		   Software         Software used to create the image
-		   Disclaimer       Legal disclaimer
-		   Warning          Warning of nature of content
-		   Source           Device used to create the image
-		   Comment          Miscellaneous comment; conversion from
-							GIF comment
- 
-
-   "icafe" is able to extract from and insert into PNG all the three kinds of textural information. Let's see an example:
-
-		import java.io.FileInputStream;
-		import java.io.FileOutputStream;
-
-		import cafe.image.png.PNGTweaker;
-		import cafe.image.png.Chunk;
-		import cafe.image.png.ChunkType;
-		import cafe.image.png.TextBuilder;
-
-		public class TestPNGTweaker {
-			public static void main(String[] args) throws Exception {
-				String text = PNGTweaker.read_text_chunks(args[0]);
-				System.out.print(text);
-			   
-				TextBuilder builder = new TextBuilder(ChunkType.ITXT).keyword("Author").text("Wen Yu");
-				Chunk authorChunk = builder.build();
-				builder.keyword("Software").text("PNGTweaker 1.0");
-				Chunk softwareChunk = builder.build();
-				builder.keyword("Copyright").text("Copyright 2014 Wen Yu\nat Actuate Inc.");
-				Chunk copyrightChunk = builder.build();
-				
-				Chunk[] chunks = new Chunk[] {authorChunk, softwareChunk, copyrightChunk};
-		   
-				FileInputStream fi = new FileInputStream(args[0]);
-				FileOutputStream fo = new FileOutputStream("textInserted.png");
-				
-				PNGTweaker.insertChunks(chunks,	fi, fo);
-				
-				fi.close();
-				fo.close();       
-			}
-		}
-
-   Run "java images\ctzn0g04.png", this is the output from official png test "ctzn0g04.png":
-
-		tEXt chunk:
-		Title: PngSuite
-		**********************
-		tEXt chunk:
-		Author: Willem A.J. van Schaik
-		(willem@schaik.com)
-		**********************
-		zTXt chunk:
-		Copyright: Copyright Willem van Schaik, Singapore 1995-96
-		**********************
-		zTXt chunk:
-		Description: A compilation of a set of images created to test the
-		various color-types of the PNG format. Included are
-		black&white, color, paletted, with alpha channel, with
-		transparency formats. All bit-depths allowed according
-		to the spec are present.
-		**********************
-		zTXt chunk:
-		Software: Created on a NeXTstation color using "pnmtopng".
-		**********************
-		zTXt chunk:
-		Disclaimer: Freeware.
-		**********************
-		End of Image
-
-   This also created a new output PNG image "textInserted.png" ![example](https://github.com/dragon66/icafe/raw/master/images/textInserted.png)  
 
    **Note:** here are some useful tools to cross check while using "icafe" library:
    * "tweakpng" - for PNG images
@@ -690,3 +606,5 @@ Here I am going to show some examples of how to use "icafe" library:
    * "AsTiffTagViewer" - for TIFF images
 
 [More cool things](https://github.com/dragon66/icafe/wiki/More-cool-things)
+
+***
