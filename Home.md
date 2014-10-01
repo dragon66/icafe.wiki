@@ -159,9 +159,12 @@ Here I am going to show some examples of how to use "icafe" library:
 		}
 
    Run "java TestThumbnail images\10.jpg", the output file is "thumbnailAdded.jpg" 
+
 ![thumbnailAdded](https://github.com/dragon66/icafe/raw/master/images/thumbnailAdded.jpg) 
 
-which contains a thumbnail image "exif_thumbnail.jpg" ![exif_thumbnail](https://github.com/dragon66/icafe/raw/master/images/exif_thumbnail.jpg)
+which contains a thumbnail image "exif_thumbnail.jpg" 
+
+![exif_thumbnail](https://github.com/dragon66/icafe/raw/master/images/exif_thumbnail.jpg)
 
 ***
 * Remove EXIF data from JPEG image
