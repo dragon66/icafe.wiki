@@ -103,7 +103,7 @@ Here I am going to show some examples of how to use "icafe" library:
 ***
 * Insert thumbnail image to a JPEG image
   
-   With "icafe", We can also insert an EXIF thumbnail image into a JPEG image. This is an on-going function given the complexity of the EXIF data structure. An interesting thing is the thumbnail of a JPEG image is **NOT** necessarily the same content as the main image itself and if this is the case, the thumbnail image which most image applications and windows explorer show may not be a representation of the actual image itself. Now let's insert a thumbnail resized from a different image to an existing image.
+   With "icafe", We can also insert an EXIF thumbnail image into a JPEG image. This is an on-going function given the complexity of the EXIF data structure. An interesting thing is the thumbnail of a JPEG image is **NOT** necessarily the same content as the main image itself depending on the image manipulation software that was used to create the edited JPEG. Now let's see what this means by inserting a thumbnail resized from a different image to an existing image.
 
 
 
