@@ -82,8 +82,7 @@ Here I am going to show some examples of how to use "icafe" library:
 ***
 * Extract thumbnail image from a JPEG image
 
-   There are several places where you may find a JPEG thumbnail - APP0, APP1, and APP13 segments. APP1 segment often stores EXIF data along with a thumbnail. APP0 also called JFIF segment which may contain a thumbnail image but this is rather rare. APP13 also referred to as Adobe IRB (Image Resource Block) which may contain a thumbnail. We can extract EXIF thumbnail images from JPEG image like this:
-
+   There are several places where you may find a JPEG thumbnail - APP0, APP1, and APP13 segments. APP1 segment often stores EXIF data along with a thumbnail. APP0 also called JFIF segment which may contain a thumbnail image but this is rather rare. APP13 also referred to as Adobe IRB (Image Resource Block) which often contains a thumbnail. We can extract EXIF thumbnail images from JPEG image like this:
 		import java.io.FileInputStream;
 
 		import cafe.image.jpeg.JPEGTweaker;
