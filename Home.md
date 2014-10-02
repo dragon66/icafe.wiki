@@ -99,6 +99,7 @@ Here I am going to show some examples of how to use "icafe" library:
 
  ![example](https://github.com/dragon66/icafe/raw/master/images/example.jpg) ![thumbnail](https://github.com/dragon66/icafe/raw/master/images/thumbnail.jpg)
 
+   **Note:** if we have both EXIF and APP13 thumbnails, the above code will be able to extract both of them.
 ***
 * Insert thumbnail image to a JPEG image
   
