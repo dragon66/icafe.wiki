@@ -21,7 +21,7 @@ Here I am going to show some examples of how to use "icafe" library:
 		
 				FileInputStream is = new FileInputStream(args[0]);
 				
-				GIFTweaker.splitFramesEx(is, writer, "bufferfly");
+				GIFTweaker.splitFramesEx2(is, writer, "bufferfly");
 				
 				is.close();
 			}
