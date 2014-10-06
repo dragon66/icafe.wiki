@@ -335,6 +335,6 @@
 
    The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
 
-   [To be desired](https://github.com/dragon66/icafe/wiki/To-be-desired)
+   [Things to be desired](https://github.com/dragon66/icafe/wiki/Things-to-be-desired)
 
 ***
