@@ -10,9 +10,10 @@
    
    The following is the results for the testing:
 
-I have local color map:
+   I have local color map:
 ![withLocalPalette](https://github.com/dragon66/icafe/raw/master/images/withLocalPalette.gif)
-I don't have local color map:   
+
+   I don't have local color map:   
  ![noLocalPalette](https://github.com/dragon66/icafe/raw/master/images/noLocalPalette.gif)
 
   The output files are 13615 bytes and 12847 bytes respectively. The one with no local palette saves 768 bytes which can be calculated as follows: the color depth is 6 bits which has a color map of 64 entries for each color components. The four local color map we get ride of will therefore save 64*3*4 = 768 bytes exactly!
