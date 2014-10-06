@@ -7,3 +7,6 @@
    One of the ways to produce a global color map is to quantize/reduce colors taking all the frames as a whole. This is both CPU intensive and memory consuming: thinking about a large animated GIF with 200 frames!
 
    Anyway, we are going to do some testing with a few small GIFs to try to extract a global color map and see the result. We are going to take the "piggie" example which will contain 5 frames, each of dimension 138X108. We first read the frames as BufferedImage and grab the internal data as int array. "ICAFE" uses int array as input to reduce colors to take into account transparency.
+   
+   The following is the results for the testing:
+
