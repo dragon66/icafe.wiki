@@ -10,3 +10,5 @@
    
    The following is the results for the testing:
 
+ ![withLocalPalette](https://github.com/dragon66/icafe/raw/master/images/withLocalPalette.gif) 
+ ![noLocalPalette](https://github.com/dragon66/icafe/raw/master/images/noLocalPalette.gif)   
