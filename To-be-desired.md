@@ -1,3 +1,5 @@
 * Optimize color palette for animated GIF
 
-   Animated GIF may contain a global color map and each frame of it can have it's only local color map. This may increase the file size for the image since each color map could be as large as 728 bytes and it's uncompressed. An ideal case is to have only one global color map for all the frames in the animated GIF image. But this may not be feasible or produce the desirable results. For some kinds of animated GIF images, all the frames may actually contain the same colors as a moving stick man. In that case, it would be perfect to have a global color map. But in some other situations, the frames may contain significant different colors. 
+   Animated GIF may contain a global color map and each frame of it can have it's only local color map. This may increase the file size for the image since each color map could be as large as 728 bytes and it's uncompressed. 
+
+   An ideal case is to have only one global color map for all the frames in the animated GIF image. But this may not be feasible or produce the desirable results. For some kinds of animated GIF images, all the frames may actually contain the same colors as a moving stick man. In that case, it would be perfect to have a global color map. But in some other situations, the frames may contain significant different colors. 
