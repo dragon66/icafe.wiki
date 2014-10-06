@@ -10,11 +10,11 @@
    
    The following is the results for the testing:
 
-   I have local color map:
+   [I have local color map]:
    
    ![withLocalPalette](https://github.com/dragon66/icafe/raw/master/images/withLocalPalette.gif)
 
-   I don't have local color map:
+   [I don't have local color map]:
 
    ![noLocalPalette](https://github.com/dragon66/icafe/raw/master/images/noLocalPalette.gif)
 
