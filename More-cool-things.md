@@ -334,6 +334,8 @@
 
 * Extract XMP data from JPEG
 
+   Adobe sometimes uses APP1 segment to store XMP data which we can also extracted with "icafe". The following are the XMP data stored in the image "cmykjpg.jpg":
+
 		<?xpacket begin="?" id="W5M0MpCehiHzreSzNTczkc9d"?>
 		<x:xmpmeta x:xmptk='Adobe XMP Core 5.5-c021 79.154911, 2013/10/29-11:47:16        ' xmlns:x='adobe:ns:meta/'>
 		    <rdf:RDF xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#'>
