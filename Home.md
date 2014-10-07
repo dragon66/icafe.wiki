@@ -599,6 +599,37 @@ Here I am going to show some examples of how to use "icafe" library:
 
    Run "java TestTIFFTweaker images tmp-\d{1,2}\.gif". The input images are the same ones used in the example to create animated GIF - the piggies. In this example, we set parameters to control how different pages of the multipage TIFF should be generated: what kind of compression to use, whether to use full color or black and white, to include transparency or not. The result is a 5 page TIFF [piggie](https://www.dropbox.com/s/g4d2w6ipacf1rnf/piggie.tif) with the first and second pages as full color images and compressed using "LZW" and "Deflate". The third through fifth pages are black and white images compressed using "Group4" fax. Besides, the first and second images both have an extra sample channel for alpha, so they are transparent.
 
+* Merge multiple page TIFFs
+
+		import java.io.FileInputStream;
+		import java.io.FileNotFoundException;
+		import java.io.IOException;
+
+		import cafe.image.tiff.TIFFTweaker;
+		import cafe.io.FileCacheRandomAccessInputStream;
+		import cafe.io.FileCacheRandomAccessOutputStream;
+		import cafe.io.RandomAccessInputStream;
+		import cafe.io.RandomAccessOutputStream;
+
+		import java.io.FileOutputStream;
+
+		public class TestTiffMerge {
+
+			public static void main(String[] args) throws FileNotFoundException, IOException {
+				FileInputStream is1 = new FileInputStream(args[0]);
+				FileInputStream is2 = new FileInputStream(args[1]);
+				FileOutputStream out = new FileOutputStream(args[2]);
+				RandomAccessInputStream src1 = new FileCacheRandomAccessInputStream(is1);
+				RandomAccessInputStream src2 = new FileCacheRandomAccessInputStream(is2);
+				RandomAccessOutputStream dest = new FileCacheRandomAccessOutputStream(out);
+				TIFFTweaker.mergeTiffImages(src1, src2, dest);
+				is1.close();
+				is2.close();
+				out.close();
+			}
+		}
+
+   We can also merger multiple page TIFF images together. Currently we only merge two at a time:
 
    **Note:** here are some useful tools to cross check while using "icafe" library:
    * "tweakpng" - for PNG images
