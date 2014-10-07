@@ -21,3 +21,5 @@
   The output files are 13615 bytes and 12847 bytes respectively. The one with no local color maps saves 768 bytes which can be calculated as follows: the color depth is 6 bits which has a color map of 64 entries for each color components. The four local color map we get ride of will therefore save 64*3*4 = 768 bytes exactly!
 
   The above example is just a test, it happens to be the perfect case we talked about above. It only proves that in some cases, color palette optimization is doable. 
+
+***
