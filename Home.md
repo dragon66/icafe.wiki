@@ -600,6 +600,7 @@ Here I am going to show some examples of how to use "icafe" library:
    Run "java TestTIFFTweaker images tmp-\d{1,2}\.gif". The input images are the same ones used in the example to create animated GIF - the piggies. In this example, we set parameters to control how different pages of the multipage TIFF should be generated: what kind of compression to use, whether to use full color or black and white, to include transparency or not. The result is a 5 page TIFF [piggie](https://www.dropbox.com/s/g4d2w6ipacf1rnf/piggie.tif) with the first and second pages as full color images and compressed using "LZW" and "Deflate". The third through fifth pages are black and white images compressed using "Group4" fax. Besides, the first and second images both have an extra sample channel for alpha, so they are transparent.
 
 * Merge multiple page TIFFs
+   We can also merger multiple page TIFF images together. Currently we only merge two at a time:
 
 		import java.io.FileInputStream;
 		import java.io.FileNotFoundException;
@@ -628,8 +629,6 @@ Here I am going to show some examples of how to use "icafe" library:
 				out.close();
 			}
 		}
-
-   We can also merger multiple page TIFF images together. Currently we only merge two at a time:
 
    **Note:** here are some useful tools to cross check while using "icafe" library:
    * "tweakpng" - for PNG images
