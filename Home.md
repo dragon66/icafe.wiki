@@ -601,7 +601,7 @@ Here I am going to show some examples of how to use "icafe" library:
 
 * Merge multiple page TIFFs
 
-   We can also merger multiple page TIFF images together. Currently we only merge two at a time:
+   We can also merger multiple page TIFF images together. Currently we only merge two at a time like this:
 
 		import java.io.FileInputStream;
 		import java.io.FileNotFoundException;
@@ -630,6 +630,8 @@ Here I am going to show some examples of how to use "icafe" library:
 				out.close();
 			}
 		}
+
+   When we call "java images\1.tif images\layers.tif merged.tif", we merged two TIFFs [1](https://www.dropbox.com/s/g4d2w6ipacf1rnf/piggie.tif) and [layers](https://www.dropbox.com/s/g4d2w6ipacf1rnf/piggie.tif) to one TIFF [merged](https://www.dropbox.com/s/g4d2w6ipacf1rnf/piggie.tif)
 
    **Note:** here are some useful tools to cross check while using "icafe" library:
    * "tweakpng" - for PNG images
