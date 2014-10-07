@@ -334,6 +334,25 @@
 
 * Extract XMP data from JPEG
 
+		<?xpacket begin="?" id="W5M0MpCehiHzreSzNTczkc9d"?>
+		<x:xmpmeta x:xmptk='Adobe XMP Core 5.5-c021 79.154911, 2013/10/29-11:47:16        ' xmlns:x='adobe:ns:meta/'>
+		    <rdf:RDF xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#'>
+			<rdf:Description dc:format='image/jpeg' photoshop:ColorMode='4' photoshop:ICCProfile='Uncoated FOGRA29 (ISO 12647-2:2004)' rdf:about='' xmlns:dc='http://purl.org/dc/elements/1.1/' xmlns:photoshop='http://ns.adobe.com/photoshop/1.0/' xmlns:stEvt='http://ns.adobe.com/xap/1.0/sType/ResourceEvent#' xmlns:xmp='http://ns.adobe.com/xap/1.0/' xmlns:xmpMM='http://ns.adobe.com/xap/1.0/mm/' xmp:CreateDate='2014-05-11T20:26:27-04:00' xmp:CreatorTool='Adobe Photoshop CC (Windows)' xmp:MetadataDate='2014-06-18T12:57:14-04:00' xmp:ModifyDate='2014-06-18T12:57:14-04:00' xmpMM:DocumentID='xmp.did:8b329805-62ae-f943-9fdc-8b03403c0117' xmpMM:InstanceID='xmp.iid:ac1efde9-349e-a24c-8232-280fa3a6f6d9' xmpMM:OriginalDocumentID='xmp.did:8b329805-62ae-f943-9fdc-8b03403c0117'>
+			    <xmpMM:History>
+				<rdf:Seq>
+				    <rdf:li stEvt:action='created' stEvt:instanceID='xmp.iid:8b329805-62ae-f943-9fdc-8b03403c0117' stEvt:softwareAgent='Adobe Photoshop CC (Windows)' stEvt:when='2014-05-11T20:26:27-04:00'>
+				    </rdf:li>
+				    <rdf:li stEvt:action='converted' stEvt:parameters='from image/png to image/jpeg'>
+				    </rdf:li>
+				    <rdf:li stEvt:action='saved' stEvt:changed='/' stEvt:instanceID='xmp.iid:ac1efde9-349e-a24c-8232-280fa3a6f6d9' stEvt:softwareAgent='Adobe Photoshop CC (Windows)' stEvt:when='2014-06-18T12:57:14-04:00'>
+				    </rdf:li>
+				</rdf:Seq>
+			    </xmpMM:History>
+			</rdf:Description>
+		    </rdf:RDF>
+		</x:xmpmeta>
+		<?xpacket end="w"?>
+
    The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
 
    [Things to be desired](https://github.com/dragon66/icafe/wiki/Things-to-be-desired)
