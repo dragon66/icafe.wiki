@@ -633,7 +633,7 @@ Here I am going to show some examples of how to use "icafe" library:
 
    When we call "java images\1.tif images\layers.tif merged.tif", we merged two TIFFs [1](https://www.dropbox.com/s/xaey34s4eezvecq/1.tif) and [layers](https://www.dropbox.com/s/pq9fmx0y7xf9g4p/layers.tif) to one TIFF [merged](https://www.dropbox.com/s/dre1a9k68v57ml4/merged.tif).
 
-   If you think merging two TIFFs at once is a limit, "ICAFE" has another method with variable length argument to merge any number of TIFF files all at once!
+   If you think merging two TIFFs at once is a limit, "TIFFTweaker" has another method with variable length argument to merge any number of TIFF files all at once!
 
    **Note:** here are some useful tools to cross check while using "icafe" library:
    * "tweakpng" - for PNG images
