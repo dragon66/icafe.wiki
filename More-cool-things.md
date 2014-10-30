@@ -1,6 +1,6 @@
 * Read and write images using "icafe"
 
-   "ICAFE" support reading for GIF, BMP, PNG, PCX, and TGA image formats and writing for GIF, PNG, TIFF, JPEG, BMP. Reading for JPEG and TIFF is in progress (TIFFReader now has limited support for Uncompressed RGB, CMYK, and Palette Color or compressed with LZW, Deflate, and Packbits).
+   "ICAFE" support reading for GIF, BMP, PNG, PCX, and TGA image formats and writing for GIF, PNG, TIFF, JPEG, BMP. Reading for JPEG and TIFF is in progress (TIFFReader now has limited support for RGB, CMYK, and Palette Color, both Uncompressed or compressed with LZW, Deflate, and Packbits).
 
    Anyway, reading with "icafe" is as easy as using Java ImageIO while writing with "icafe", you have enough control over a lot of things like image color depth, compression method, color space, whether or not to include ICC_Profile, what kind of pre-processing filter, predictor to apply before data compression, whether or not dither should be applied and the threshold for dither etc. Let's look at an example:
 
