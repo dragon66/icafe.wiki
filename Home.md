@@ -618,22 +618,18 @@ Here I am going to show some examples of how to use "icafe" library:
 		public class TestTiffMerge {
 
 			public static void main(String[] args) throws FileNotFoundException, IOException {
-				FileInputStream is1 = new FileInputStream(args[0]);
-				FileInputStream is2 = new FileInputStream(args[1]);
+				File image1 = new File(args[0]);
+				File image2 = new File(args[1]);
 				FileOutputStream out = new FileOutputStream(args[2]);
-				RandomAccessInputStream src1 = new FileCacheRandomAccessInputStream(is1);
-				RandomAccessInputStream src2 = new FileCacheRandomAccessInputStream(is2);
 				RandomAccessOutputStream dest = new FileCacheRandomAccessOutputStream(out);
-				TIFFTweaker.mergeTiffImages(src1, src2, dest);
-				is1.close();
-				is2.close();
+				TIFFTweaker.mergeTiffImagesEx(dest, image1, image2);
 				out.close();
 			}
 		}
 
    When we call "java images\1.tif images\layers.tif merged.tif", we merged two TIFFs [1](https://www.dropbox.com/s/xaey34s4eezvecq/1.tif) and [layers](https://www.dropbox.com/s/pq9fmx0y7xf9g4p/layers.tif) to one TIFF [merged](https://www.dropbox.com/s/dre1a9k68v57ml4/merged.tif).
 
-   If you think merging two TIFFs at once is a limit, "TIFFTweaker" has another method with variable length argument "mergeTiffImagesEx(RandomAccessOutputStream merged, File... images)" to merge any number of TIFF files all at once! This version works with BitsPerPixel > 8 and is much more robust than other versions.
+   You are not limited to merge two TIFFs at a time, you can actually pass in an array of TIFF image files and have "icafe" merge them all at once creating hundreds of pages in a few seconds provided you have enough memory! This version works with BitsPerPixel > 8 and is much more robust than other versions.
 
    **Note:** here are some useful tools to cross check while using "icafe" library:
    * "tweakpng" - for PNG images
