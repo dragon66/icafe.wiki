@@ -601,7 +601,7 @@ Here I am going to show some examples of how to use "icafe" library:
 
 * Merge multiple page TIFFs
 
-   We can also merger multiple page TIFF images together. Here is how you can merge two TIFF images:
+   We can also merge multiple page TIFF images together. Here is how you can merge two TIFF images:
 
 		import java.io.FileInputStream;
 		import java.io.FileNotFoundException;
