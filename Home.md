@@ -100,7 +100,7 @@ Here I am going to show some examples of how to use "icafe" library:
  ![example](https://github.com/dragon66/icafe/raw/master/images/YCCK_color.jpg) ![adobe_thumbnail](https://github.com/dragon66/icafe/raw/master/images/thumbnail_photoshop_t.jpg) ![exif_thumbnail]
 (https://github.com/dragon66/icafe/raw/master/images/thumbnail_exif_t.jpg)
 
-   **Note:** if we have both EXIF and APP13 thumbnails, the above code will be able to extract both of them.
+   **Note:** Theoretically, the above code could extract APP0, EXIF, and APP13 thumbnails at the same time. But have never see a JPEG with APP0 thumbnail.
 ***
 * Insert thumbnail image to a JPEG image
   
