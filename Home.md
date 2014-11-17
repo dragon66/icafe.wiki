@@ -95,9 +95,9 @@ Here I am going to show some examples of how to use "icafe" library:
 			}	
 		}
 
-   We run `java TestJPEGTweaker images/example.jpg`, the extracted thumbnail is "thumbnail.jpg". Here are the original and extracted thumbnail images:
+   We run `java TestJPEGTweaker images\YCCK_color.jpg`, the extracted thumbnails are "thumbnail_exif_t.jpg" and "thumbnail_photoshop_t.jpg" respectively for EXIF and Adobe APP13 segment. Here are the original and extracted thumbnail images:
 
- ![example](https://github.com/dragon66/icafe/raw/master/images/example.jpg) ![thumbnail](https://github.com/dragon66/icafe/raw/master/images/thumbnail.jpg)
+ ![example](https://github.com/dragon66/icafe/raw/master/images/YCCK_color.jpg) ![thumbnail](https://github.com/dragon66/icafe/raw/master/images/thumbnail_photoshop_t.jpg)
 
    **Note:** if we have both EXIF and APP13 thumbnails, the above code will be able to extract both of them.
 ***
