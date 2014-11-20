@@ -21,20 +21,20 @@ Here I am going to show some examples of how to use "icafe" library:
 		
 				FileInputStream is = new FileInputStream(args[0]);
 				
-				GIFTweaker.splitFramesEx(is, writer, "bufferfly");
+				GIFTweaker.splitFramesEx(is, writer, "split");
 				
 				is.close();
 			}
 		}
 
-    Here we first grab a writer for GIF image, create input stream from the animated GIF, then call splitFramesEx on GIFTweaker which is a utility class with all static methods. One of the arguments "bufferfly" for the splitFramesEx method is a prefix for the output GIF images. If you pass in a path followed by the prefix, it will put the split images under the path with names started with the prefix. 
+    Here we first grab a writer for GIF image, create input stream from the animated GIF, then call splitFramesEx on GIFTweaker which is a utility class with all static methods. One of the arguments "split" for the splitFramesEx method is a prefix for the output GIF images. If you pass in a path followed by the prefix, it will put the split images under the path with names started with the prefix. 
 
-   Call the main method and pass in the path of the animated GIF - `java TestGIFTweaker images/buffterfly.gif`, it will split it into 16 frames and preserve the transparency!
+   Call the main method and pass in the path of the animated GIF - `java TestGIFTweaker images/butterfly.gif`, it will split it into 16 frames and preserve the transparency!
 
    Here are the original image and the first split frame:
 
  ![Animated butterfly](https://github.com/dragon66/icafe/raw/master/images/butterfly.gif) 
-![Butterfly-frame-0](https://github.com/dragon66/icafe/raw/master/images/bufferfly_frame_0.gif)   
+![Butterfly-frame-0](https://github.com/dragon66/icafe/raw/master/images/butterfly_frame_0.gif)   
 
    We save the split frames by passing in an "ImageWriter" which is an interface for all the "ImageWriter" implementations. This makes it possible for us to save the frames in format other than GIF, such as JPEG, TIFF, PNG etc as long as they are supported by "icafe".
 
