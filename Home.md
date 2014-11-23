@@ -554,7 +554,6 @@ Here I am going to show some examples of how to use "icafe" library:
 		import cafe.image.options.TIFFOptions;
 		import cafe.image.tiff.TIFFTweaker;
 		import cafe.image.tiff.TiffFieldEnum.Compression;
-		import cafe.image.writer.TIFFWriter;
 		import cafe.io.FileCacheRandomAccessInputStream;
 		import cafe.io.FileCacheRandomAccessOutputStream;
 		import cafe.io.RandomAccessInputStream;
@@ -574,7 +573,6 @@ Here I am going to show some examples of how to use "icafe" library:
 					images[i] = image;
 					fin.close();
 				}				
-				TIFFWriter writer = new TIFFWriter();
 				ImageMeta.ImageMetaBuilder builder = new ImageMeta.ImageMetaBuilder();
 				  
 				TIFFOptions tiffOptions = new TIFFOptions();
@@ -596,7 +594,7 @@ Here I am going to show some examples of how to use "icafe" library:
 				
 				meta[2] = builder.bilevel(true).imageOptions(tiffOptions).build();
 				
-				TIFFTweaker.writeMultipageTIFF(rout, writer, meta, images);
+				TIFFTweaker.writeMultipageTIFF(rout, meta, images);
 
 				rout.close();
 			}
