@@ -123,7 +123,7 @@ Here I am going to show some examples of how to use "icafe" library:
 		Jpeg writer (encoding time 162ms)
 
    along with the created YCCK JPEG image "ycckButterfly.jpg" ![example](https://github.com/dragon66/icafe/raw/master/images/ycckButterfly.jpg)
-
+***
 * Split animated GIF
 
      This is how you can split an animated GIF into separate GIF images:
