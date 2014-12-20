@@ -1,5 +1,129 @@
 Here I am going to show some examples of how to use "icafe" library:
 
+* Read and write images using "icafe"
+
+   "ICAFE" support reading for GIF, BMP, PNG, PCX, and TGA image formats and writing for GIF, PNG, TIFF, JPEG, BMP. Reading for JPEG and TIFF is in progress (TIFFReader now has limited support for RGB, YCbCr, CMYK w/o ICC_Profile, palette Color, both Uncompressed or compressed with LZW, Deflate, and Packbits. Also supports floating point sample data up to 64 bitsPerSample).
+
+   Anyway, reading with "icafe" is as easy as using Java ImageIO while writing with "icafe", you have enough control over a lot of things like image color depth, compression method, color space, whether or not to include ICC_Profile, what kind of pre-processing filter, predictor to apply before data compression, whether or not dither should be applied and the threshold for dither etc. Let's look at an example:
+
+		import java.awt.event.WindowAdapter;
+		import java.awt.event.WindowEvent;
+		import java.awt.image.BufferedImage;
+		import java.io.FileOutputStream;
+
+		import javax.swing.ImageIcon;
+		import javax.swing.JFrame;
+		import javax.swing.JLabel;
+		import javax.swing.JScrollPane;
+
+		import cafe.image.ImageIO;
+		import cafe.image.core.ImageMeta;
+		import cafe.image.core.ImageType;
+		import cafe.image.options.JPEGOptions;
+		import cafe.image.options.PNGOptions;
+		import cafe.image.options.TIFFOptions;
+		import cafe.image.png.Filter;
+		import cafe.image.tiff.TiffFieldEnum.PhotoMetric;
+		import cafe.image.tiff.TiffFieldEnum.Compression;
+		import cafe.image.writer.ImageWriter;
+
+
+		public class TestImageIO {
+
+			 public static void main(String args[]) throws Exception
+			 {
+				  long t1 = System.currentTimeMillis();
+				  BufferedImage img = ImageIO.read(args[0]);
+				  long t2 = System.currentTimeMillis();
+				
+				  System.out.println("decoding time "+(t2-t1)+"ms");
+					
+				  final JFrame jframe = new JFrame("Image Reader");
+
+				  jframe.addWindowListener(new WindowAdapter(){
+					  public void windowClosing(WindowEvent evt)
+					  {
+						  jframe.dispose();
+						  System.exit(0);
+					  }
+				  });
+				  
+				  ImageType imageType = ImageType.JPG;
+				  
+				  FileOutputStream fo = new FileOutputStream("NEW." + imageType.getExtension());
+						
+				  ImageWriter writer = ImageIO.getWriter(imageType);
+				
+				  ImageMeta.ImageMetaBuilder builder = new ImageMeta.ImageMetaBuilder();
+				  
+				  switch(imageType) {
+					case TIFF:// Set TIFF-specific options
+						 TIFFOptions tiffOptions = new TIFFOptions();
+						 tiffOptions.setApplyPredictor(true);
+						 tiffOptions.setTiffCompression(Compression.JPG);
+						 tiffOptions.setJPEGQuality(60);
+						 tiffOptions.setPhotoMetric(PhotoMetric.SEPARATED);
+						 tiffOptions.setWriteICCProfile(true);
+						 builder.imageOptions(tiffOptions);
+						 break;
+					case PNG:
+						PNGOptions pngOptions = new PNGOptions();
+						pngOptions.setApplyAdaptiveFilter(true);
+						pngOptions.setCompressionLevel(6);
+						pngOptions.setFilterType(Filter.NONE);
+						builder.imageOptions(pngOptions);
+						break;
+					case JPG:
+						JPEGOptions jpegOptions = new JPEGOptions();
+						jpegOptions.setQuality(60);
+						jpegOptions.setColorSpace(JPEGOptions.COLOR_SPACE_YCCK);
+						jpegOptions.setWriteICCProfile(true);
+						builder.imageOptions(jpegOptions);
+						break;
+					default:
+				  }
+				  
+				  writer.setImageMeta(builder.build());
+				  
+				  t1 = System.currentTimeMillis();
+				  writer.write(img, fo);
+				  t2 = System.currentTimeMillis();
+				
+				  fo.close();
+				
+				  System.out.println(imageType + " writer "+ "(encoding time "+(t2-t1)+"ms)");
+				
+				  JLabel theLabel = new JLabel(new ImageIcon(img));
+				  jframe.getContentPane().add(new JScrollPane(theLabel));
+				  jframe.setSize(400,400);
+				  jframe.setVisible(true);
+			 }
+		}
+
+   In the above example, we read an image the same way Java ImageIO does except we are using "icafe" ImageIO instead of Java ImageIO. The image types are automatically detected by reading the first 4 bytes of the input stream and compare with known image magic numbers. If the image type to be read is known before hand, we can grab the image reader using `ImageIO.getReader(ImageType)` directly and call it's `read(InputStream)` method, this will be more efficient.
+
+  When writing image, we already know the image type we are going to use, so we ask `ImageIO` to create corresponding `ImageWriter` for us first, then we build an `ImageMeta` using "ImageMetaBuilder" to set parameters for the writer. There are common parameters we can set on `ImageMeta` and image specific "ImageOptions" which we can set as a whole on `ImageMeta`. 
+
+   To save image, you can also simply call `ImageIO.write(BufferedImage img, OutputStream os, ImageType imageType, ImageMeta imageMeta)` or `ImageIO.write(BufferedImage img, OutputStream os, ImageType imageType).`
+
+   In the example above, we create a JPEG image, set quality to 60, using YCCK color space and include an ICC_Profile as well.
+
+   We run the above example "java images\butterfly.png" which prints out the following information:
+
+		--- PNG IMAGE INFO ---
+		image width: 398
+		image height: 249
+		image bit depth: 8
+		Image color type: 6 - True-color-with-alpha: each pixel is an R,G,B triple, followed by an alpha sample.
+		image compression: 0 - Deflate/inflate compression with a 32K sliding window
+		image filter method: 0 - Adaptive filtering with five basic filter types
+		image interlace method: 0 - No interlace
+		--- END PNG IMAGE INFO ---
+		decoding time 61ms
+		Jpeg writer (encoding time 162ms)
+
+   along with the created YCCK JPEG image "ycckButterfly.jpg" ![example](https://github.com/dragon66/icafe/raw/master/images/ycckButterfly.jpg)
+
 * Split animated GIF
 
      This is how you can split an animated GIF into separate GIF images:
