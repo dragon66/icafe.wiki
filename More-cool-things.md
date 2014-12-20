@@ -1,3 +1,442 @@
+* Extract thumbnail image from a JPEG image
+
+   There are several places where you may find a JPEG thumbnail - APP0, APP1, and APP13 segments. APP1 segment often stores EXIF data along with a thumbnail. APP0 also called JFIF segment which may contain a thumbnail image but this is rather rare. APP13 also referred to as Adobe IRB (Image Resource Block) which often contains a thumbnail. We can extract EXIF and/or APP13 Photoshop thumbnail images from JPEG image like this:
+		import java.io.FileInputStream;
+
+		import cafe.image.jpeg.JPEGTweaker;
+
+		public class TestJPEGTweaker {
+			public static void main(String[] args) throws Exception {
+				FileInputStream fin = new FileInputStream(args[0]);
+				JPEGTweaker.extractThumbnail(fin, "thumbnail");
+				fin.close();
+			}	
+		}
+
+   We run `java TestJPEGTweaker images\YCCK_color.jpg`, the extracted thumbnails are "thumbnail_exif_t.jpg" and "thumbnail_photoshop_t.jpg" respectively for EXIF and Adobe APP13 segment. Here are the original and extracted thumbnail images:
+
+ ![example](https://github.com/dragon66/icafe/raw/master/images/YCCK_color.jpg) ![adobe_thumbnail](https://github.com/dragon66/icafe/raw/master/images/thumbnail_photoshop_t.jpg) ![exif_thumbnail]
+(https://github.com/dragon66/icafe/raw/master/images/thumbnail_exif_t.jpg)
+
+   **Note:** Theoretically, the above code could extract APP0, EXIF, and APP13 thumbnails at the same time. But I have never seen a JPEG with APP0 thumbnail.
+***
+* Insert thumbnail image to a JPEG image
+  
+   With "icafe", We can also insert an EXIF thumbnail image into a JPEG image. This is an on-going function given the complexity of the EXIF data structure. An interesting thing is the thumbnail of a JPEG image is **NOT** necessarily the same content as the main image itself depending on the image manipulation software that was used to create the edited JPEG. Now let's see what this means by inserting a thumbnail resized from a different image to an existing image.
+
+		import java.util.Date;
+
+		import cafe.image.jpeg.JPEGTweaker;
+		import cafe.image.meta.exif.Exif;
+		import cafe.image.meta.exif.ExifTag;
+		import cafe.image.tiff.ASCIIField;
+		import cafe.image.tiff.IFD;
+		import cafe.image.tiff.RationalField;
+		import cafe.image.tiff.ShortField;
+		import cafe.image.tiff.TiffField;
+		import cafe.image.tiff.UndefinedField;
+
+		public class TestThumbnail {
+			public static void main(String[] args) throws Exception {
+				FileInputStream fin = new FileInputStream(args[0]);
+				FileOutputStream fout = new FileOutputStream("thumbnailAdded.jpg");
+				JPEGTweaker.insertExif(fin, fout, populateExif());
+				fin.close();
+				fout.close();
+			}
+			
+			// This method is for testing only
+			private static Exif populateExif() throws Exception {
+				// Create an EXIF wrapper
+				Exif exif = new Exif(Exif.EXIF_FLAVOR_JPG);		
+				// ExifSubIFD
+				IFD exifSubIFD = new IFD();		
+				DateFormat formatter = new SimpleDateFormat("yyyy:MM:dd HH:mm:ss");
+				TiffField<?> tiffField = new RationalField(ExifTag.EXPOSURE_TIME.getValue(), new int[] {10, 600});
+				exifSubIFD.addField(tiffField);
+				tiffField = new RationalField(ExifTag.FNUMBER.getValue(), new int[] {49, 10});
+				exifSubIFD.addField(tiffField);
+				tiffField = new ShortField(ExifTag.ISO_SPEED_RATINGS.getValue(), new short[]{273});
+				exifSubIFD.addField(tiffField);
+				//All four bytes should be interpreted as ASCII values - represents [0220]
+				tiffField = new UndefinedField(ExifTag.EXIF_VERSION.getValue(), new byte[]{48, 50, 50, 48});
+				exifSubIFD.addField(tiffField);
+				tiffField = new ASCIIField(ExifTag.DATE_TIME_ORIGINAL.getValue(), formatter.format(new Date()) + '\0');
+				exifSubIFD.addField(tiffField);
+				tiffField = new ASCIIField(ExifTag.DATE_TIME_DIGITIZED.getValue(), formatter.format(new Date()) + '\0');
+				exifSubIFD.addField(tiffField);
+				tiffField = new RationalField(ExifTag.FOCAL_LENGTH.getValue(), new int[] {240, 10});
+				exifSubIFD.addField(tiffField);
+				// Insert ExifSubIFD
+				exif.addExif(exifSubIFD);
+				// Insert ThumbNailIFD
+				// If don't provide thumbnail image, it will be created later from the input stream
+				exif.addThumbnail(javax.imageio.ImageIO.read(new FileInputStream("images/exif_thumbnail.jpg"))); 
+					
+				return exif;
+			}
+		}
+
+   Run "java TestThumbnail images\10.jpg", the output file is "thumbnailAdded.jpg" 
+
+   ![thumbnailAdded](https://github.com/dragon66/icafe/raw/master/images/thumbnailAdded.jpg) 
+
+   which contains a thumbnail image "exif_thumbnail.jpg" 
+
+   ![exif_thumbnail](https://github.com/dragon66/icafe/raw/master/images/exif_thumbnail.jpg)
+
+***
+* Remove EXIF data from JPEG image
+
+   Using JPEGTweaker, it's possible to remove EXIF data from JPEG images. EXIF is a format that is a standard for storing interchange information in digital photography image files. Almost all new digital cameras use the EXIF to store information such as shutter speed, exposure compensation, F number, if a flash was used,  date and time the image was taken. Some images may even store GPS information so you can easily see where the images were taken!
+
+   The following is part of the EXIF dump of "example.jpg" from "JPEGSnoop" utility:
+
+       		APP1: EXIF/XMP/ExtendedXMP
+			Byte order: Intel LITTLE_ENDIAN
+			************************************************
+			IFD 0 => offset byte 8
+			Total number of fields: 11
+			Field 0 =>
+			Tag: ImageDescription [Value: 0x010E] (Baseline)
+			Data type: ASCII
+			Field length: 32
+			Field value: 
+			Field 1 =>
+			Tag: Make [Value: 0x010F] (Baseline)
+			Data type: ASCII
+			Field length: 6
+			Field value: Canon
+			Field 2 =>
+			Tag: Model [Value: 0x0110] (Baseline)
+			Data type: ASCII
+			Field length: 24
+			Field value: Canon PowerShot SX20 IS
+			Field 3 =>
+			Tag: Orientation [Value: 0x0112] (Baseline)
+			Data type: Short
+			Field length: 1
+			Field value: [1] TopLeft
+			Field 4 =>
+			Tag: XResolution [Value: 0x011A] (Baseline)
+			Data type: Rational
+			Field length: 1
+			Field value: [180/1]
+			Field 5 =>
+			Tag: YResolution [Value: 0x011B] (Baseline)
+			Data type: Rational
+			Field length: 1
+			Field value: [180/1]
+			Field 6 =>
+			Tag: ResolutionUnit [Value: 0x0128] (Baseline)
+			Data type: Short
+			Field length: 1
+			Field value: [2] Inch
+			Field 7 =>
+			Tag: DateTime [Value: 0x0132] (Baseline)
+			Data type: ASCII
+			Field length: 20
+			Field value: 2010:04:04 08:58:03
+			Field 8 =>
+			Tag: YCbCrPositioning [Value: 0x0213] (Extended)
+			Data type: Short
+			Field length: 1
+			Field value: [2] Cosited
+			Field 9 =>
+			Tag: ExifSubIFD [Value: 0x8769] (Private)
+			Data type: Long
+			Field length: 1
+			Field value: [244] 
+			<<ExifSubIFD: offset byte 130>>
+			-----Total number of fields: 32
+			-----Field 0 =>
+			-----Tag: ExposureTime [Value: 0x829A]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [1/640]
+			-----Field 1 =>
+			-----Tag: FNumber [Value: 0x829D]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [28/10]
+			-----Field 2 =>
+			-----Tag: ISOSpeedRatings [Value: 0x8827]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [160] 
+			-----Field 3 =>
+			-----Tag: ExifVersion [Value: 0x9000]
+			-----Data type: Undefined
+			-----Field length: 4
+			-----Field value: 0221
+			-----Field 4 =>
+			-----Tag: DateTimeOriginal [Value: 0x9003]
+			-----Data type: ASCII
+			-----Field length: 20
+			-----Field value: 2010:04:04 08:58:03
+			-----Field 5 =>
+			-----Tag: DateTimeDigitized [Value: 0x9004]
+			-----Data type: ASCII
+			-----Field length: 20
+			-----Field value: 2010:04:04 08:58:03
+			-----Field 6 =>
+			-----Tag: ComponentConfiguration [Value: 0x9101]
+			-----Data type: Undefined
+			-----Field length: 4
+			-----Field value: [0x01,0x02,0x03,0x00]
+			-----Field 7 =>
+			-----Tag: CompressedBitsPerPixel [Value: 0x9102]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [3/1]
+			-----Field 8 =>
+			-----Tag: ShutterSpeedValue [Value: 0x9201]
+			-----Data type: SRational
+			-----Field length: 1
+			-----Field 9 =>
+			-----Tag: ApertureValue [Value: 0x9202]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [95/32]
+			-----Field 10 =>
+			-----Tag: ExposureBiasValue [Value: 0x9204]
+			-----Data type: SRational
+			-----Field length: 1
+			-----Field 11 =>
+			-----Tag: MaxApertureValue [Value: 0x9205]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [95/32]
+			-----Field 12 =>
+			-----Tag: MeteringMode [Value: 0x9207]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [5] 
+			-----Field 13 =>
+			-----Tag: Flash [Value: 0x9209]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [16] 
+			-----Field 14 =>
+			-----Tag: FocalLength [Value: 0x920A]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [5000/1000]
+			-----Field 15 =>
+			-----Tag: MakerNote [Value: 0x927C]
+			-----Data type: Undefined
+			-----Field length: 2284
+			-----Field value: [0x1B,0x00,0x01 ...]
+			-----Field 16 =>
+			-----Tag: UserComment [Value: 0x9286]
+			-----Data type: Undefined
+			-----Field length: 264
+			-----Field value: [0x00,0x00,0x0000 ...]
+			-----Field 17 =>
+			-----Tag: FlashPixVersion [Value: 0xA000]
+			-----Data type: Undefined
+			-----Field length: 4
+			-----Field value: 0100
+			-----Field 18 =>
+			-----Tag: ColorSpace [Value: 0xA001]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [1] 
+			-----Field 19 =>
+			-----Tag: ExifImageWidth [Value: 0xA002]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [4000] 
+			-----Field 20 =>
+			-----Tag: ExifImageHeight [Value: 0xA003]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [3000] 
+			-----Field 21 =>
+			-----Tag: ExifInteroperabilityOffset [Value: 0xA005]
+			-----Data type: Long
+			-----Field length: 1
+			-----Field value: [3310] 
+			-----<<ExifInteropSubIFD: offset byte 510>>
+			----------Total number of fields: 4
+			----------Field 0 =>
+			----------Tag: InteroperabilityIndex [Value: 0x0001]
+			----------Data type: ASCII
+			----------Field length: 4
+			----------Field value: R98
+			----------Field 1 =>
+			----------Tag: InteroperabilityVersion [Value: 0x0002]
+			----------Data type: Undefined
+			----------Field length: 4
+			----------Field value: [0x30,0x31,0x30,0x30]
+			----------Field 2 =>
+			----------Tag: RelatedImageWidth [Value: 0x1001]
+			----------Data type: Short
+			----------Field length: 1
+			----------Field value: [4000] 
+			----------Field 3 =>
+			----------Tag: RelatedImageLength [Value: 0x1002]
+			----------Data type: Short
+			----------Field length: 1
+			----------Field value: [3000] 
+			-----Field 22 =>
+			-----Tag: FocalPlanXResolution [Value: 0xA20E]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [4000000/244]
+			-----Field 23 =>
+			-----Tag: FocalPlanYResolution [Value: 0xA20F]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [3000000/183]
+			-----Field 24 =>
+			-----Tag: FocalPlanResolutionUnit [Value: 0xA210]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [2] 
+			-----Field 25 =>
+			-----Tag: SensingMethod [Value: 0xA217]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [2] 
+			-----Field 26 =>
+			-----Tag: FileSource [Value: 0xA300]
+			-----Data type: Undefined
+			-----Field length: 1
+			-----Field value: [0x03]
+			-----Field 27 =>
+			-----Tag: CustomRendered [Value: 0xA401]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [0] 
+			-----Field 28 =>
+			-----Tag: ExposureMode [Value: 0xA402]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [0] 
+			-----Field 29 =>
+			-----Tag: WhileBalence [Value: 0xA403]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [0] 
+			-----Field 30 =>
+			-----Tag: DigitalZoomRatio [Value: 0xA404]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [4000/4000]
+			-----Field 31 =>
+			-----Tag: SceneCaptureType [Value: 0xA406]
+			-----Data type: Short
+			-----Field length: 1
+			-----Field value: [0] 
+			Field 10 =>
+			Tag: GPSSubIFD [Value: 0x8825] (Private)
+			Data type: Long
+			Field length: 1
+			Field value: [3364] 
+			<<GPSSubIFD: offset byte 142>>
+			-----Total number of fields: 9
+			-----Field 0 =>
+			-----Tag: GPSVersionID [Value: 0x0000]
+			-----Data type: Byte
+			-----Field length: 4
+			-----Field value: [0x02,0x02,0x00,0x00]
+			-----Field 1 =>
+			-----Tag: GPSLatitudeRef [Value: 0x0001]
+			-----Data type: ASCII
+			-----Field length: 2
+			-----Field value: N
+			-----Field 2 =>
+			-----Tag: GPSLatitude [Value: 0x0002]
+			-----Data type: Rational
+			-----Field length: 3
+			-----Field value: [31/1,11/1,77029/1587]
+			-----Field 3 =>
+			-----Tag: GPSLongitudeRef [Value: 0x0003]
+			-----Data type: ASCII
+			-----Field length: 2
+			-----Field value: W
+			-----Field 4 =>
+			-----Tag: GPSLongitude [Value: 0x0004]
+			-----Data type: Rational
+			-----Field length: 3
+			-----Field value: [7/1,44/1,28024/507]
+			-----Field 5 =>
+			-----Tag: GPSAltitudeRef [Value: 0x0005]
+			-----Data type: Byte
+			-----Field length: 1
+			-----Field value: [0x00]
+			-----Field 6 =>
+			-----Tag: GPSAltitude [Value: 0x0006]
+			-----Data type: Rational
+			-----Field length: 1
+			-----Field value: [48350/27]
+			-----Field 7 =>
+			-----Tag: GPSTimeStamp [Value: 0x0007]
+			-----Data type: Rational
+			-----Field length: 3
+			-----Field value: [8/1,58/1,3/1]
+			-----Field 8 =>
+			-----Tag: GPSDateStamp [Value: 0x001D]
+			-----Data type: ASCII
+			-----Field length: 11
+			-----Field value: 2010:04:04
+			************************************************
+			IFD 1 => offset byte 3570
+			Total number of fields: 6
+			Field 0 =>
+			Tag: Compression [Value: 0x0103] (Baseline)
+			Data type: Short
+			Field length: 1
+			Field value: [6] JPEG ('old-style' JPEG)
+			Field 1 =>
+			Tag: XResolution [Value: 0x011A] (Baseline)
+			Data type: Rational
+			Field length: 1
+			Field value: [180/1]
+			Field 2 =>
+			Tag: YResolution [Value: 0x011B] (Baseline)
+			Data type: Rational
+			Field length: 1
+			Field value: [180/1]
+			Field 3 =>
+			Tag: ResolutionUnit [Value: 0x0128] (Baseline)
+			Data type: Short
+			Field length: 1
+			Field value: [2] Inch
+			Field 4 =>
+			Tag: JPEGInterchangeFormat/JpegIFOffset [Value: 0x0201] (Extended)
+			Data type: Long
+			Field length: 1
+			Field value: [3664] 
+			Field 5 =>
+			Tag: JPEGInterchangeFormatLength/JpegIFByteCount [Value: 0x0202] (Extended)
+			Data type: Long
+			Field length: 1
+			Field value: [5084] 
+
+   You can see there are a lot information buried inside this image - apart from camera specifics, it also shows GPS information such as latitude and altitude telling you where this picture was taken making it a privacy hazard.
+
+   Now let's see how we can remove EXIF from a JPEG image:
+
+	    import java.io.FileInputStream;
+		import java.io.FileOutputStream;
+		import cafe.image.jpeg.JPEGTweaker;
+
+		public class TestJPEGTweaker {
+			public static void main(String[] args) throws Exception {
+				FileInputStream fin = new FileInputStream(args[0]);
+				FileOutputStream fout = new FileOutputStream("ExifRemoved.jpg");
+				JPEGTweaker.removeExif(fin, fout);
+				fin.close();
+				fout.close();
+			}	
+		}
+
+   Run `java TestJPEGTweaker images/example.jpg`, the output is "ExifRemoved.jpg" with EXIF information removed from "example.jpg".
+
+   Still as easy as before plus we don't even need to re-compress the original image! 
+***
 * "In place" TIFF image manipulation
    
    Albeit limited, "icafe" could even do some "in place" TIFF image manipulation. The "TIFFImage" class is a simple wrapper for a TIFF image either single or multipage TIFF. It has methods to add to or remove fields from certain page of a TIFF image. Here is an example to insert a "DateTime" field to the last page of a multipage TIFF:
