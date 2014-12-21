@@ -2,7 +2,7 @@ Here I am going to show some examples of how to use "icafe" library:
 
 * Read and write images using "icafe"
 
-   "ICAFE" support reading for GIF, BMP, PNG, PCX, and TGA image formats and writing for GIF, PNG, TIFF, JPEG, BMP. Reading for JPEG and TIFF is in progress (TIFFReader now supports RGB, YCbCr, CMYK w/o ICC_Profile, palette Color, both Uncompressed or compressed with LZW, Deflate, and Packbits. Also supports floating point sample data up to 64 bitsPerSample).
+   "ICAFE" supports reading for GIF, BMP, PNG, PCX, and TGA image formats and writing for GIF, PNG, TIFF, JPEG, BMP. Reading for JPEG and TIFF is in progress (TIFFReader now supports RGB, YCbCr, CMYK w/o ICC_Profile, palette Color, both Uncompressed or compressed with LZW, Deflate, and Packbits. Floating point sample data up to 64 bitsPerSample are also supported.)
 
    Anyway, reading with "icafe" is as easy as using Java ImageIO while writing with "icafe", you have enough control over a lot of things like image color depth, compression method, color space, whether or not to include ICC_Profile, what kind of pre-processing filter, predictor to apply before data compression, whether or not dither should be applied and the threshold for dither etc. Let's look at an example:
 
@@ -254,7 +254,7 @@ Here I am going to show some examples of how to use "icafe" library:
 		import java.io.FileOutputStream;
 
 		import cafe.image.ImageMeta;
-         import cafe.image.ColorType;
+        import cafe.image.ColorType;
 		import cafe.image.options.TIFFOptions;
 		import cafe.image.tiff.TIFFTweaker;
 		import cafe.image.tiff.TiffFieldEnum.Compression;
