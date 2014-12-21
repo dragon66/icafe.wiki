@@ -254,7 +254,7 @@ Here I am going to show some examples of how to use "icafe" library:
 		import java.io.FileOutputStream;
 
 		import cafe.image.ImageMeta;
-      import cafe.image.ColorType;
+         import cafe.image.ColorType;
 		import cafe.image.options.TIFFOptions;
 		import cafe.image.tiff.TIFFTweaker;
 		import cafe.image.tiff.TiffFieldEnum.Compression;
