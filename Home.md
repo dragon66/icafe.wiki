@@ -147,7 +147,7 @@ Here I am going to show some examples of how to use "icafe" library:
      This is how you can split an animated GIF into separate GIF images:
 
 		import cafe.image.ImageIO;
-		import cafe.image.core.ImageType;
+		import cafe.image.ImageType;
 		import cafe.image.gif.GIFTweaker;
 		import cafe.image.writer.ImageWriter;
 
@@ -253,7 +253,8 @@ Here I am going to show some examples of how to use "icafe" library:
 		import java.io.FileInputStream;
 		import java.io.FileOutputStream;
 
-		import cafe.image.core.ImageMeta;
+		import cafe.image.ImageMeta;
+                import cafe.image.ColorType;
 		import cafe.image.options.TIFFOptions;
 		import cafe.image.tiff.TIFFTweaker;
 		import cafe.image.tiff.TiffFieldEnum.Compression;
@@ -295,7 +296,7 @@ Here I am going to show some examples of how to use "icafe" library:
 				tiffOptions = new TIFFOptions(tiffOptions);				
 				tiffOptions.setTiffCompression(Compression.CCITTFAX4);
 				
-				meta[2] = builder.bilevel(true).imageOptions(tiffOptions).build();
+				meta[2] = builder.colorType(ColorType.BILEVLE).imageOptions(tiffOptions).build();
 				
 				TIFFTweaker.writeMultipageTIFF(rout, meta, images);
 
