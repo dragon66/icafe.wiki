@@ -1,6 +1,6 @@
 * Extract thumbnail image from a JPEG image
 
-   There are several places where you may find a JPEG thumbnail - APP0, APP1, and APP13 segments. APP1 segment often stores EXIF data along with a thumbnail. APP0 also called JFIF segment which may contain a thumbnail image but this is rather rare. APP13 also referred to as Adobe IRB (Image Resource Block) which often contains a thumbnail. We can extract EXIF and/or APP13 Photoshop thumbnail images from JPEG image like this:
+   There are several places where you may find a JPEG thumbnail - APP0, APP1, and APP13 segments. APP1 segment often stores EXIF data along with a thumbnail. APP0 also called JFIF segment which may contain a thumbnail image but this is rather rare. APP13 also referred to as Adobe IRB (Image Resource Block) which often contains a thumbnail. We can extract JFIF, EXIF and/or APP13 Photoshop thumbnail images from JPEG image like this:
 		import java.io.FileInputStream;
 
 		import cafe.image.jpeg.JPEGTweaker;
@@ -8,7 +8,7 @@
 		public class TestJPEGTweaker {
 			public static void main(String[] args) throws Exception {
 				FileInputStream fin = new FileInputStream(args[0]);
-				JPEGTweaker.extractThumbnail(fin, "thumbnail");
+				JPEGTweaker.extractThumbnails(fin, "thumbnail");
 				fin.close();
 			}	
 		}
@@ -439,7 +439,7 @@
 ***
 * "In place" TIFF image manipulation
    
-   Albeit limited, "icafe" could even do some "in place" TIFF image manipulation. The "TIFFImage" class is a simple wrapper for a TIFF image either single or multipage TIFF. It has methods to add to or remove fields from certain page of a TIFF image. Here is an example to insert a "DateTime" field to the last page of a multipage TIFF:
+   With "icafe", we could even do some "in place" TIFF image manipulation. The "TIFFImage" class is a simple wrapper for a TIFF image either single or multipage TIFF. It has methods to add to or remove fields from certain page of a TIFF image. You can also remove pages from a multipage TIFF image. Here is an example to insert a "DateTime" field to the last page of a multipage TIFF:
 
 		import java.io.FileInputStream;
 		import java.io.FileOutputStream;
@@ -481,9 +481,9 @@
    In the above example, we create a "TIFFImage", pass in a "RandomInputStream" which is used to read the input TIFF image and a "RandomOutputStream" which is used to save as a new TIFF. We first retrieve the number of pages for the input TIFF and set the working page to the last page of it. We then create a "DateTime" field and add to the current working page. Finally we save the new "TIFFImage" as "NEW.tif". If you open the resulting page with a TIFF tool like "AsTiffTagViewer", you will find the "DateTime" field on the last page of the image.
 
 ***
-* Extract ICC_Profile from JPEG
+* Extract ICC_Profile from JPEG or PNG images
 
-   This is an example showing how to extract and show ICC_Profile information:
+   This is an example showing how to extract and show ICC_Profile information from a JPEG image:
 
 		import java.io.FileInputStream;
 
@@ -650,7 +650,7 @@
 		</x:xmpmeta>
 		<?xpacket end="w"?>
 
-   The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG images, manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
+   The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG, PNG, and TIFF images; manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
 
    [Things to be desired](https://github.com/dragon66/icafe/wiki/Things-to-be-desired)
 
