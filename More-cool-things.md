@@ -1,3 +1,18 @@
+* Extract image metadata (Support JPEG, GIF, BMP, PNG, TIFF images)
+
+		import java.io.FileInputStream;
+		import cafe.image.meta.Snoopy;
+		 
+		public class TestSnoopy {
+
+		  public static void main(String[] args) throws Exception {
+			FileInputStream is = new FileInputStream(args[0]);
+			Snoopy.snoop(is);
+			is.close();
+		  }
+		}
+Run something like "java TestSnoopy images\12.jpg" to test.
+***
 * Extract thumbnail image from a JPEG image
 
    There are several places where you may find a JPEG thumbnail - APP0, APP1, and APP13 segments. APP1 segment often stores EXIF data along with a thumbnail. APP0 also called JFIF segment which may contain a thumbnail image but this is rather rare. APP13 also referred to as Adobe IRB (Image Resource Block) which often contains a thumbnail. We can extract JFIF, EXIF and/or APP13 Photoshop thumbnail images from JPEG image like this:
