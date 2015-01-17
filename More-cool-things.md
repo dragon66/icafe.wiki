@@ -1,4 +1,4 @@
-* Extract image metadata (Support JPEG, GIF, BMP, PNG, TIFF images)
+* Show image metadata (Support JPEG, GIF, BMP, PNG, TIFF images)
 
 		import java.io.FileInputStream;
 		import cafe.image.meta.Snoopy;
