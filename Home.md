@@ -296,7 +296,7 @@ Here I am going to show some examples of how to use "icafe" library:
 				tiffOptions = new TIFFOptions(tiffOptions);				
 				tiffOptions.setTiffCompression(Compression.CCITTFAX4);
 				
-				meta[2] = builder.colorType(ColorType.BILEVLE).imageOptions(tiffOptions).build();
+				meta[2] = builder.colorType(ImageColorType.BILEVLE).imageOptions(tiffOptions).build();
 				
 				TIFFTweaker.writeMultipageTIFF(rout, meta, images);
 
