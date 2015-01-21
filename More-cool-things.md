@@ -1,17 +1,29 @@
 * Show image metadata (Support JPEG, GIF, BMP, PNG, TIFF images)
 
-		import java.io.FileInputStream;
-		import cafe.image.meta.Snoopy;
-		 
-		public class TestSnoopy {
+		import java.io.IOException;
+	    import java.util.Map;
 
-		  public static void main(String[] args) throws Exception {
-			FileInputStream is = new FileInputStream(args[0]);
-			Snoopy.snoop(is);
-			is.close();
-		  }
+	    import cafe.image.meta.Metadata;
+	    import cafe.image.meta.MetadataType;
+
+	    public class TestMetadata {
+
+		public static void main(String[] args) throws IOException {
+			Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(args[0]);
+			System.out.println("Start of metadata information:");
+			System.out.println("Total number of metadata entries: " + metadataMap.size());
+			int i = 0;
+			for(Map.Entry<MetadataType, Metadata> entry : metadataMap.entrySet()) {
+				System.out.println("Metadata entry " + i + " - " + entry.getKey());
+				entry.getValue().showMetadata();
+				i++;
+				System.out.println("-----------------------------------------");
+			}
+			System.out.println("End of metadata information.");
 		}
-Run something like "java TestSnoopy images\12.jpg" to test.
+	}
+
+Run something like "java TestMetadata images\12.jpg" to test.
 ***
 * Extract thumbnail image from a JPEG image
 
