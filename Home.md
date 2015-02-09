@@ -253,7 +253,7 @@ Here I am going to show some examples of how to use "icafe" library:
 		import java.io.FileInputStream;
 		import java.io.FileOutputStream;
 
-		import cafe.image.ImageMeta;
+		import cafe.image.ImageParam;
         import cafe.image.ColorType;
 		import cafe.image.options.TIFFOptions;
 		import cafe.image.tiff.TIFFTweaker;
@@ -277,7 +277,7 @@ Here I am going to show some examples of how to use "icafe" library:
 					images[i] = image;
 					fin.close();
 				}				
-				ImageMeta.ImageMetaBuilder builder = new ImageMeta.ImageMetaBuilder();
+				ImageParam.ImageParamBuilder builder = new ImageParam.ImageParamBuilder();
 				  
 				TIFFOptions tiffOptions = new TIFFOptions();
 				tiffOptions.setTiffCompression(Compression.LZW);
@@ -285,20 +285,20 @@ Here I am going to show some examples of how to use "icafe" library:
 				tiffOptions.setDeflateCompressionLevel(6);
 				builder.imageOptions(tiffOptions);
 				
-				ImageMeta[] meta = new ImageMeta[3];
-				meta[0] =  builder.hasAlpha(true).build();
+				ImageParam[] param = new ImageParam[3];
+				param[0] =  builder.hasAlpha(true).build();
 				
 				tiffOptions = new TIFFOptions(tiffOptions); // Copy constructor		
 				tiffOptions.setTiffCompression(Compression.DEFLATE);
 								
-				meta[1] =  builder.imageOptions(tiffOptions).build();
+				param[1] =  builder.imageOptions(tiffOptions).build();
 				
 				tiffOptions = new TIFFOptions(tiffOptions);				
 				tiffOptions.setTiffCompression(Compression.CCITTFAX4);
 				
-				meta[2] = builder.colorType(ImageColorType.BILEVLE).imageOptions(tiffOptions).build();
+				param[2] = builder.colorType(ImageColorType.BILEVLE).imageOptions(tiffOptions).build();
 				
-				TIFFTweaker.writeMultipageTIFF(rout, meta, images);
+				TIFFTweaker.writeMultipageTIFF(rout, param, images);
 
 				rout.close();
 			}
