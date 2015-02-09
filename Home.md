@@ -17,7 +17,7 @@ Here I am going to show some examples of how to use "icafe" library:
 		import javax.swing.JScrollPane;
 
 		import cafe.image.ImageIO;
-		import cafe.image.ImageMeta;
+		import cafe.image.ImageParam;
 		import cafe.image.ImageType;
 		import cafe.image.options.JPEGOptions;
 		import cafe.image.options.PNGOptions;
@@ -54,7 +54,7 @@ Here I am going to show some examples of how to use "icafe" library:
 						
 				  ImageWriter writer = ImageIO.getWriter(imageType);
 				
-				  ImageMeta.ImageMetaBuilder builder = new ImageMeta.ImageMetaBuilder();
+				  ImageParam.ImageParamBuilder builder = new ImageParam.ImageParamBuilder();
 				  
 				  switch(imageType) {
 					case TIFF:// Set TIFF-specific options
@@ -83,7 +83,7 @@ Here I am going to show some examples of how to use "icafe" library:
 					default:
 				  }
 				  
-				  writer.setImageMeta(builder.build());
+				  writer.setImageParam(builder.build());
 				  
 				  t1 = System.currentTimeMillis();
 				  writer.write(img, fo);
@@ -102,9 +102,9 @@ Here I am going to show some examples of how to use "icafe" library:
 
    In the above example, we read an image the same way Java ImageIO does except we are using "icafe" ImageIO instead of Java ImageIO. The image types are automatically detected by reading the first 4 bytes of the input stream and compare with known image magic numbers. If the image type to be read is known before hand, we can grab the image reader using `ImageIO.getReader(ImageType)` directly and call it's `read(InputStream)` method, this will be more efficient.
 
-  When writing image, we already know the image type we are going to use, so we ask `ImageIO` to create corresponding `ImageWriter` for us first, then we build an `ImageMeta` using "ImageMetaBuilder" to set parameters for the writer. There are common parameters we can set on `ImageMeta` and image specific "ImageOptions" which we can set as a whole on `ImageMeta`. 
+  When writing image, we already know the image type we are going to use, so we ask `ImageIO` to create corresponding `ImageWriter` for us first, then we build an `ImageParam` using "ImageParamBuilder" to set parameters for the writer. There are common parameters and image specific "ImageOptions" which we can set as a whole on `ImageParam`. 
 
-   To save image, you can also simply call `ImageIO.write(BufferedImage img, OutputStream os, ImageType imageType, ImageMeta imageMeta)` or `ImageIO.write(BufferedImage img, OutputStream os, ImageType imageType).`
+   To save image, you can also simply call `ImageIO.write(BufferedImage img, OutputStream os, ImageType imageType, ImageParam imageParam)` or `ImageIO.write(BufferedImage img, OutputStream os, ImageType imageType).`
 
    In the example above, we create a JPEG image, set quality to 60, using YCCK color space and include an ICC_Profile as well.
 
