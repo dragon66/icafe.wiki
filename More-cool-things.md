@@ -439,12 +439,13 @@ Run something like "java TestMetadata images\12.jpg" to test.
 	    import java.io.FileInputStream;
 		import java.io.FileOutputStream;
 		import cafe.image.jpeg.JPEGTweaker;
+                import cafe.image.meta.MetadataType;
 
 		public class TestJPEGTweaker {
 			public static void main(String[] args) throws Exception {
 				FileInputStream fin = new FileInputStream(args[0]);
 				FileOutputStream fout = new FileOutputStream("ExifRemoved.jpg");
-				JPEGTweaker.removeExif(fin, fout);
+				JPEGTweaker.removeMetadata(fin, fout, MetadataType.EXIF);
 				fin.close();
 				fout.close();
 			}	
