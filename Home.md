@@ -178,9 +178,12 @@ Here I am going to show some examples of how to use "icafe" library:
  ![Animated butterfly](https://github.com/dragon66/icafe/raw/master/images/butterfly.gif) 
 ![split-frame-0](https://github.com/dragon66/icafe/raw/master/images/split_frame_0.gif)   
 
-   We save the split frames by passing in an "ImageWriter" which is an interface for all the "ImageWriter" implementations. This makes it possible for us to save the frames in format other than GIF, such as JPEG, TIFF, PNG etc as long as they are supported by "icafe". There is another version of the method which does not take an ImageWriter as the parameter. In that case, the output frames wii be in GIF format.
+   We save the split frames by passing in an "ImageWriter" which is an interface for all the "ImageWriter" implementations. This makes it possible for us to save the frames in format other than GIF, such as JPEG, TIFF, PNG etc as long as they are supported by "icafe".
 
    When splitting animated GIFs, we do not just grab the internal frames of the image but taking into account the graphic control parameters coming with every frame, especially the "disposal method". This way, we can "correctly" handle partial or transparent internal frames.
+
+ **Note:**There is another version of the splitAnimatedGIF method which does not take an ImageWriter as the parameter. In that case, the output frames wii be in GIF format.
+
 
 ***
 * Create animated GIF from a bunch of Java BufferedImage
