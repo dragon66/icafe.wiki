@@ -182,7 +182,7 @@ Here I am going to show some examples of how to use "icafe" library:
 
    When splitting animated GIFs, we do not just grab the internal frames of the image but taking into account the graphic control parameters coming with every frame, especially the "disposal method". This way, we can "correctly" handle partial or transparent internal frames.
 
- **Note:**There is another version of the splitAnimatedGIF method which does not take an ImageWriter as the parameter. In that case, the output frames wii be in GIF format.
+ **Note:** There is another version of the splitAnimatedGIF method which does not take an ImageWriter as the parameter. In that case, the output frames wii be in GIF format.
 
 
 ***
