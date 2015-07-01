@@ -29,8 +29,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 
    There are several places where you may find a JPEG thumbnail - APP0, APP1, and APP13 segments. APP1 segment often stores EXIF data along with a thumbnail. APP0 also called JFIF segment which may contain a thumbnail image but this is rather rare. APP13 also referred to as Adobe IRB (Image Resource Block) which often contains a thumbnail. We can extract JFIF, EXIF and/or APP13 Photoshop thumbnail images from JPEG image like this:
 		import java.io.FileInputStream;
-
-		import cafe.image.meta.Metadata;
+                import cafe.image.meta.Metadata;
 
 		public class TestExtractThumbnails {
 			public static void main(String[] args) throws Exception {
@@ -52,8 +51,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
    With "icafe", We can also insert an EXIF thumbnail image into a JPEG image. This is an on-going function given the complexity of the EXIF data structure. An interesting thing is the thumbnail of a JPEG image is **NOT** necessarily the same content as the main image itself depending on the image manipulation software that was used to create the JPEG. Now let's see what this means by inserting a thumbnail resized from a different image to an existing image.
 
 		import java.util.Date;
-
-		import cafe.image.meta.Metadata;
+                import cafe.image.meta.Metadata;
 		import cafe.image.meta.exif.Exif;
                 import cafe.image.meta.exif.JpegExif;
 		import cafe.image.meta.exif.ExifTag;
@@ -438,7 +436,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 
 	    import java.io.FileInputStream;
 		import java.io.FileOutputStream;
-		import cafe.image.meta.Metadata;
+                import cafe.image.meta.Metadata;
                 import cafe.image.meta.MetadataType;
 
 		public class TestRemoveExif {
@@ -504,8 +502,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
    This is an example showing how to extract and show ICC_Profile information from a JPEG image:
 
 		import java.io.FileInputStream;
-
-		import cafe.image.meta.Metadata;
+                import cafe.image.meta.Metadata;
                 import cafe.image.meta.MetadataType;
 		import cafe.image.meta.icc.ICCProfile;
 
