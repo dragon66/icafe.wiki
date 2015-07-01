@@ -509,9 +509,9 @@ Run something like "java TestMetadata images\12.jpg" to test.
 		public class TestReadICCProfile {
 			public static void main(String[] args) throws Exception {
 				FileInputStream fin = new FileInputStream(args[0]);
-                        Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(fin);
-		                ICCProfile profile = (ICCProfile)metadataMap.get(MetadataType.ICC_PROFILE);
-                        if(profile != null)
+                Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(fin);
+		        ICCProfile profile = (ICCProfile)metadataMap.get(MetadataType.ICC_PROFILE);
+                if(profile != null)
 					profile.showMetadata();
 				fin.close();
 			}
