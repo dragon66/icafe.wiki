@@ -64,7 +64,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 		import cafe.image.tiff.TiffField;
 		import cafe.image.tiff.UndefinedField;
 
-		public class TestThumbnail {
+		public class TestInsertThumbnail {
 			public static void main(String[] args) throws Exception {
 				FileInputStream fin = new FileInputStream(args[0]);
 				FileOutputStream fout = new FileOutputStream("thumbnailAdded.jpg");
@@ -94,7 +94,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 	        }
 		}
 
-   Run "java TestThumbnail images\10.jpg", the output file is "thumbnailAdded.jpg" 
+   Run "java TestInsertThumbnail images\10.jpg", the output file is "thumbnailAdded.jpg" 
 
    ![thumbnailAdded](https://github.com/dragon66/icafe/raw/master/images/thumbnailAdded.jpg) 
 
