@@ -30,17 +30,17 @@ Run something like "java TestMetadata images\12.jpg" to test.
    There are several places where you may find a JPEG thumbnail - APP0, APP1, and APP13 segments. APP1 segment often stores EXIF data along with a thumbnail. APP0 also called JFIF segment which may contain a thumbnail image but this is rather rare. APP13 also referred to as Adobe IRB (Image Resource Block) which often contains a thumbnail. We can extract JFIF, EXIF and/or APP13 Photoshop thumbnail images from JPEG image like this:
 		import java.io.FileInputStream;
 
-		import cafe.image.jpeg.JPEGTweaker;
+		import cafe.image.meta.Metadata;
 
-		public class TestJPEGTweaker {
+		public class TestExtractThumbnails {
 			public static void main(String[] args) throws Exception {
 				FileInputStream fin = new FileInputStream(args[0]);
-				JPEGTweaker.extractThumbnails(fin, "thumbnail");
+				Metadata.extractThumbnails(fin, "thumbnail");
 				fin.close();
 			}	
 		}
 
-   We run `java TestJPEGTweaker images\YCCK_color.jpg`, the extracted thumbnails are "thumbnail_exif_t.jpg" and "thumbnail_photoshop_t.jpg" respectively for EXIF and Adobe APP13 segment. Here are the original and extracted thumbnail images:
+   We run `java TestExtractThumbnails images\YCCK_color.jpg`, the extracted thumbnails are "thumbnail_exif_t.jpg" and "thumbnail_photoshop_t.jpg" respectively for EXIF and Adobe APP13 segment. Here are the original and extracted thumbnail images:
 
  ![example](https://github.com/dragon66/icafe/raw/master/images/YCCK_color.jpg) ![adobe_thumbnail](https://github.com/dragon66/icafe/raw/master/images/thumbnail_photoshop_t.jpg) ![exif_thumbnail]
 (https://github.com/dragon66/icafe/raw/master/images/thumbnail_exif_t.jpg)
@@ -49,11 +49,11 @@ Run something like "java TestMetadata images\12.jpg" to test.
 ***
 * Insert thumbnail image to a JPEG image
   
-   With "icafe", We can also insert an EXIF thumbnail image into a JPEG image. This is an on-going function given the complexity of the EXIF data structure. An interesting thing is the thumbnail of a JPEG image is **NOT** necessarily the same content as the main image itself depending on the image manipulation software that was used to create the edited JPEG. Now let's see what this means by inserting a thumbnail resized from a different image to an existing image.
+   With "icafe", We can also insert an EXIF thumbnail image into a JPEG image. This is an on-going function given the complexity of the EXIF data structure. An interesting thing is the thumbnail of a JPEG image is **NOT** necessarily the same content as the main image itself depending on the image manipulation software that was used to create the JPEG. Now let's see what this means by inserting a thumbnail resized from a different image to an existing image.
 
 		import java.util.Date;
 
-		import cafe.image.jpeg.JPEGTweaker;
+		import cafe.image.meta.Metadata;
 		import cafe.image.meta.exif.Exif;
                 import cafe.image.meta.exif.JpegExif;
 		import cafe.image.meta.exif.ExifTag;
@@ -68,7 +68,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 			public static void main(String[] args) throws Exception {
 				FileInputStream fin = new FileInputStream(args[0]);
 				FileOutputStream fout = new FileOutputStream("thumbnailAdded.jpg");
-				JPEGTweaker.insertExif(fin, fout, populateExif());
+				MetaData.insertExif(fin, fout, populateExif());
 				fin.close();
 				fout.close();
 			}
@@ -105,9 +105,9 @@ Run something like "java TestMetadata images\12.jpg" to test.
 ***
 * Remove EXIF data from JPEG image
 
-   Using JPEGTweaker, it's possible to remove EXIF data from JPEG images. EXIF is a format that is a standard for storing interchange information in digital photography image files. Almost all new digital cameras use the EXIF to store information such as shutter speed, exposure compensation, F number, if a flash was used,  date and time the image was taken. Some images may even store GPS information so you can easily see where the images were taken!
+   Using ICAFE, it's possible to remove EXIF data from JPEG or TIFF images. EXIF is a format that is a standard for storing interchange information in digital photography image files. Almost all new digital cameras use the EXIF to store information such as shutter speed, exposure compensation, F number, if a flash was used,  date and time the image was taken. Some images may even store GPS information so you can easily see where the images were taken!
 
-   The following is part of the EXIF dump of "example.jpg" from "JPEGTweaker.snoop(InputStream)" utility:
+   The following is part of the EXIF dump of "example.jpg":
 
        		APP1: EXIF/XMP/ExtendedXMP
 			Byte order: Intel LITTLE_ENDIAN
@@ -438,20 +438,20 @@ Run something like "java TestMetadata images\12.jpg" to test.
 
 	    import java.io.FileInputStream;
 		import java.io.FileOutputStream;
-		import cafe.image.jpeg.JPEGTweaker;
+		import cafe.image.meta.Metadata;
                 import cafe.image.meta.MetadataType;
 
-		public class TestJPEGTweaker {
+		public class TestRemoveExif {
 			public static void main(String[] args) throws Exception {
 				FileInputStream fin = new FileInputStream(args[0]);
 				FileOutputStream fout = new FileOutputStream("ExifRemoved.jpg");
-				JPEGTweaker.removeMetadata(fin, fout, MetadataType.EXIF);
+				Metadata.removeMetadata(fin, fout, MetadataType.EXIF);
 				fin.close();
 				fout.close();
 			}	
 		}
 
-   Run `java TestJPEGTweaker images/example.jpg`, the output is "ExifRemoved.jpg" with EXIF information removed from "example.jpg".
+   Run `java TestRemoveExif images/example.jpg`, the output is "ExifRemoved.jpg" with EXIF information removed from "example.jpg".
 
    Still as easy as before plus we don't even need to re-compress the original image! 
 ***
@@ -499,26 +499,28 @@ Run something like "java TestMetadata images\12.jpg" to test.
    In the above example, we create a "TIFFImage", pass in a "RandomInputStream" which is used to read the input TIFF image and a "RandomOutputStream" which is used to save as a new TIFF. We first retrieve the number of pages for the input TIFF and set the working page to the last page of it. We then create a "DateTime" field and add to the current working page. Finally we save the new "TIFFImage" as "NEW.tif". If you open the resulting page with a TIFF tool like "AsTiffTagViewer", you will find the "DateTime" field on the last page of the image.
 
 ***
-* Extract ICC_Profile from JPEG or PNG images
+* Extract ICC_Profile from JPEG, TIFF and PNG images
 
    This is an example showing how to extract and show ICC_Profile information from a JPEG image:
 
 		import java.io.FileInputStream;
 
-		import cafe.image.jpeg.JPEGTweaker;
+		import cafe.image.meta.Metadata;
+                import cafe.image.meta.MetadataType;
 		import cafe.image.meta.icc.ICCProfile;
 
-		public class TestJPEGTweaker {
+		public class TestReadICCProfile {
 			public static void main(String[] args) throws Exception {
 				FileInputStream fin = new FileInputStream(args[0]);
-				ICCProfile profile = JPEGTweaker.getICCProfile(fin);
-				if(profile != null)
-					JPEGTweaker.showICCProfile(profile);
+                                Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(fin);
+		                ICCProfile profile = (ICCProfile)metadataMap.get(MetadataType.ICC_PROFILE);
+                                if(profile != null)
+					profile.showMetadata();
 				fin.close();
 			}
 		}
 
-   Run "java images\exif-jpeg-thumbnail-sony-dsc-p150-inverted-colors.jpg" will produce the following output:
+   Run "java TestReadICCProfile images\exif-jpeg-thumbnail-sony-dsc-p150-inverted-colors.jpg" will produce the following output:
 
 		*** Start of ICC_Profile Header ***
 		Profile Size: 7261
@@ -645,7 +647,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 
    This also created a new output PNG image "textInserted.png" ![example](https://github.com/dragon66/icafe/raw/master/images/textInserted.png)
 
-* Extract XMP data from JPEG
+* Extract XMP data from JPEG, TIFF, PNG, GIF etc
 
    Adobe sometimes uses APP1 segment to store XMP data which you can also extract with "icafe". The following are the XMP data extracted from "cmykjpg.jpg":
 
