@@ -51,9 +51,9 @@ Run something like "java TestMetadata images\12.jpg" to test.
    With "icafe", We can also insert an EXIF thumbnail image into a JPEG image. This is an on-going function given the complexity of the EXIF data structure. An interesting thing is the thumbnail of a JPEG image is **NOT** necessarily the same content as the main image itself depending on the image manipulation software that was used to create the JPEG. Now let's see what this means by inserting a thumbnail resized from a different image to an existing image.
 
 		import java.util.Date;
-                import cafe.image.meta.Metadata;
+        import cafe.image.meta.Metadata;
 		import cafe.image.meta.exif.Exif;
-                import cafe.image.meta.exif.JpegExif;
+        import cafe.image.meta.exif.JpegExif;
 		import cafe.image.meta.exif.ExifTag;
 		import cafe.image.tiff.ASCIIField;
 		import cafe.image.tiff.IFD;
@@ -436,8 +436,8 @@ Run something like "java TestMetadata images\12.jpg" to test.
 
 	    import java.io.FileInputStream;
 		import java.io.FileOutputStream;
-                import cafe.image.meta.Metadata;
-                import cafe.image.meta.MetadataType;
+        import cafe.image.meta.Metadata;
+        import cafe.image.meta.MetadataType;
 
 		public class TestRemoveExif {
 			public static void main(String[] args) throws Exception {
