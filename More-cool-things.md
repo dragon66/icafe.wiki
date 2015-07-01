@@ -502,8 +502,8 @@ Run something like "java TestMetadata images\12.jpg" to test.
    This is an example showing how to extract and show ICC_Profile information from a JPEG image:
 
 		import java.io.FileInputStream;
-                import cafe.image.meta.Metadata;
-                import cafe.image.meta.MetadataType;
+        import cafe.image.meta.Metadata;
+        import cafe.image.meta.MetadataType;
 		import cafe.image.meta.icc.ICCProfile;
 
 		public class TestReadICCProfile {
