@@ -66,7 +66,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 			public static void main(String[] args) throws Exception {
 				FileInputStream fin = new FileInputStream(args[0]);
 				FileOutputStream fout = new FileOutputStream("thumbnailAdded.jpg");
-				MetaData.insertExif(fin, fout, populateExif());
+				Metadata.insertExif(fin, fout, populateExif());
 				fin.close();
 				fout.close();
 			}
