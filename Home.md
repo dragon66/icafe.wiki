@@ -54,7 +54,7 @@ Here I am going to show some examples of how to use "icafe" library:
 						
 				  ImageWriter writer = ImageIO.getWriter(imageType);
 				
-				  ImageParam.ImageParamBuilder builder = new ImageParam.ImageParamBuilder();
+				  ImageParam.ImageParamBuilder builder = ImageParam.getBuilder();
 				  
 				  switch(imageType) {
 					case TIFF:// Set TIFF-specific options
@@ -280,7 +280,7 @@ Here I am going to show some examples of how to use "icafe" library:
 					images[i] = image;
 					fin.close();
 				}				
-				ImageParam.ImageParamBuilder builder = new ImageParam.ImageParamBuilder();
+				ImageParam.ImageParamBuilder builder = ImageParam.getBuilder();
 				  
 				TIFFOptions tiffOptions = new TIFFOptions();
 				tiffOptions.setTiffCompression(Compression.LZW);
