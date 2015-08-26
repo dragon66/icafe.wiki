@@ -227,7 +227,8 @@ Here I am going to show some examples of how to use "icafe" library:
  ![piggie-00](https://github.com/dragon66/icafe/raw/master/images/tmp-00.gif) ![flypigge](https://github.com/dragon66/icafe/raw/master/images/flypiggie.gif)   
 
    **Note:** The above written animated GIF assumes all the frames' coordinate are at (0,0), disposal method as "restore to background", and frame loops forever. To fine tune the writing process, we can create instance of GIFFrame with parameters such as "delay", "disposal method", "user input flag", frame transparent color, as well as different coordinates for different frames.
-   **NOTE:** To save memory, we can also write animated GIF frames one at a time!
+
+   **Note:** To save memory, we can also write animated GIF frame by frame!
 
 ***
 * Split multipage TIFF image into separate TIFF images
