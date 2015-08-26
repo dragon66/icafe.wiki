@@ -182,7 +182,7 @@ Here I am going to show some examples of how to use "icafe" library:
 
    When splitting animated GIFs, we do not just grab the internal frames of the image but taking into account the graphic control parameters coming with every frame, especially the "disposal method". This way, we can "correctly" handle partial or transparent internal frames.
 
- **Note:** There is another version of the splitAnimatedGIF method which does not take an ImageWriter as the parameter. In that case, the output frames wii be in GIF format.
+ **Note:** There is another version of the splitAnimatedGIF method which does not take an ImageWriter as the parameter. In that case, the output frames will be in GIF format.
 
 
 ***
@@ -226,7 +226,7 @@ Here I am going to show some examples of how to use "icafe" library:
 
  ![piggie-00](https://github.com/dragon66/icafe/raw/master/images/tmp-00.gif) ![flypigge](https://github.com/dragon66/icafe/raw/master/images/flypiggie.gif)   
 
-   **Note:** The above written animated GIF assumes all the frames' coordinate are at (0,0), disposal method as "restore to background", and frame loops forever. To fine tune the writing process, we can create instance of GIFFrame with parameters such as "delay", "disposal method", "user input flag", frame transparent color, as well as different coordinates for different frames. Also, to save memory, we can also write animated GIF frames one at a time!
+   **Note:** The above written animated GIF assumes all the frames' coordinate are at (0,0), disposal method as "restore to background", and frame loops forever. To fine tune the writing process, we can create instance of GIFFrame with parameters such as "delay", "disposal method", "user input flag", frame transparent color, as well as different coordinates for different frames. To save memory, we can also write animated GIF frames one at a time!
 
 ***
 * Split multipage TIFF image into separate TIFF images
@@ -309,7 +309,7 @@ Here I am going to show some examples of how to use "icafe" library:
 
    Run "java TestTIFFTweaker images tmp-\d{1,2}\.gif". The input images are the same ones used in the example to create animated GIF - the piggies. In this example, we set parameters to control how different pages of the multipage TIFF should be generated: what kind of compression to use, whether to use full color or black and white, to include transparency or not. The result is a 5 page TIFF [piggie](https://www.dropbox.com/s/g4d2w6ipacf1rnf/piggie.tif) with the first and second pages as full color images and compressed using "LZW" and "Deflate". The third through fifth pages are black and white images compressed using "Group4" fax. Besides, the first and second images both have an extra sample channel for alpha, so they are transparent.
 
-**Note**: to save memory, we can also write multipage TIFF page by page!
+   **Note**: to save memory, we can also write multipage TIFF page by page!
 
 * Merge multiple page TIFFs
 
