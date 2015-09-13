@@ -128,13 +128,11 @@ Here I am going to show some examples of how to use "icafe" library:
 
    When saving images as GIF, most of the time we have to do some kind of color quantization to reduce colors to within 256. This more often than not will produce terrible artifacts in the resulting images especially if no subsequent dithering process is applied.
 
-   The most popular algorithm by far for color quantization is the median cut algorithm. A more modern popular method is clustering using octrees. The NeuQuant Neural-Net image quantization algorithm is a replacement for the common Median Cut algorithm. It is a high quality but **slow** algorithm.
+   The most popular algorithm by far for color quantization is the median cut algorithm. A more modern popular method is clustering using octrees. The NeuQuant Neural-Net image quantization algorithm is a replacement for the common Median Cut algorithm. It is a high quality but **slow** algorithm. Another high quality method is proposed by Xiaolin Wu which is a "Greedy orthogonal bipartition of RGB space for variance minimization aided by inclusion-exclusion tricks."(see Graphics Gems vol. II, pp. 126-133).
 
-   The color quantization used by "icafe" however is the old "population algorithm" or "population method", which essentially constructs a histogram of equal-sized ranges and assigns colors to the ranges containing the most points. Two reasons for this choice: first, no method I tried will produce ideal result without combining with some kind of dither process (except for NeuQuant which most of the time creates great quality output but too slow to make it feasible for simple image IO); second, the "population algorithm" "icafe" used tends to be very fast and when combined with inverse color map implementation and Floyd Steinberg error diffusion dither process produces excellent quality images especially for large dimension ones.
+   "ICAFE" currently uses two color quantization methods - namely "population algorithm" (or "population method") and Xiaolin Wu's algorithm which is relatively fast compared to NeuQuant and creates great quality images. Popularity algorithm essentially constructs a histogram of equal-sized ranges and assigns colors to the ranges containing the most points. Except for NeuQuant and Xiaolin Wu's algorithms, all the other quantization methods have to be combined with some kind of dither process in order to produce reasonable quality images.  "ICAFE" includes two dither methods - error diffusion (Floyd Steinberg) and ordered dither (Bayer matrix) along with an efficient inverse color map implementation to map a color to the color lookup table index.
 
-   **Note:** For dithering algorithm, "ICAFE" now supports Bayer ordered dither with user supplied matrix.
-
-   Now, let's see the result:
+    Now, let's see the result:
 
    "Original image - stonehouse.png" ![example](https://github.com/dragon66/icafe/raw/master/images/stonehouse.png)
 
