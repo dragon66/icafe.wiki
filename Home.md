@@ -135,15 +135,12 @@ Here I am going to show some examples of how to use "icafe" library:
     Now, let's see the result:
 
     [Original]
-
     ![original](https://cloud.githubusercontent.com/assets/7292053/9834251/c898e066-5980-11e5-8f19-f5760c2a0d52.png)
 
     [Quantized - Wu's algorithm]
-
     ![quantized](https://cloud.githubusercontent.com/assets/7292053/9834252/cb9cac5c-5980-11e5-9de5-85cec6cd2e27.gif)
 
     [Quantized+dither]
-
     ![withdither](https://cloud.githubusercontent.com/assets/7292053/9836920/7d2f15f8-59fa-11e5-83ba-3d4260fbabf4.gif)
 
     [NeuQuant - neural network algorithm]
