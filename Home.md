@@ -134,6 +134,7 @@ Here I am going to show some examples of how to use "icafe" library:
 
     Now, let's see the result:
 
+
     [Original]
     ![original](https://cloud.githubusercontent.com/assets/7292053/9834251/c898e066-5980-11e5-8f19-f5760c2a0d52.png)
 
