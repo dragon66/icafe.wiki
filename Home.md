@@ -134,6 +134,23 @@ Here I am going to show some examples of how to use "icafe" library:
 
     Now, let's see the result:
 
+The following are the images before and after quantization:
+
+[Original]
+![original](https://cloud.githubusercontent.com/assets/7292053/9834251/c898e066-5980-11e5-8f19-f5760c2a0d52.png)
+
+[Quantized - Wu's algorithm]
+
+![quantized](https://cloud.githubusercontent.com/assets/7292053/9834252/cb9cac5c-5980-11e5-9de5-85cec6cd2e27.gif)
+
+[Quantized+dither]
+
+![withdither](https://cloud.githubusercontent.com/assets/7292053/9836920/7d2f15f8-59fa-11e5-83ba-3d4260fbabf4.gif)
+
+[NeuQuant - neural network algorithm]
+![neuquant](https://cloud.githubusercontent.com/assets/7292053/9867196/e4d38c36-5b38-11e5-90a3-c7a72bf18e6c.gif)
+
+
    "Original image - stonehouse.png" ![example](https://github.com/dragon66/icafe/raw/master/images/stonehouse.png)
 
    "Saved GIF image without dither - noDither.gif" ![example](https://github.com/dragon66/icafe/raw/master/images/noDither.gif)
