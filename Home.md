@@ -249,9 +249,11 @@ Here I am going to show some examples of how to use "icafe" library:
 		public class TestTIFFTweaker {
 
 			public static void main(String[] args) throws Exception {
-				RandomAccessInputStream rin = new FileCacheRandomAccessInputStream(new FileInputStream(args[0]));
+                                FileOutputStream fin = new FileInputStream(args[0]);
+				RandomAccessInputStream rin = new FileCacheRandomAccessInputStream(fin);
 				TIFFTweaker.splitPages(rin, FileUtils.getNameWithoutExtension(new File(args[0])));
 				rin.close();
+                                fin.close(); / / Need to close the underlying stream explicitly!!!
 			}
 		}
 
@@ -279,7 +281,8 @@ Here I am going to show some examples of how to use "icafe" library:
 		public class TestTIFFTweaker {
 
 			public static void main(String[] args) throws Exception {
-				RandomAccessOutputStream rout = new FileCacheRandomAccessOutputStream(new FileOutputStream("multipage.tif"));
+                                FileOutputStream fout = new FileOutputStream("multipage.tif");
+				RandomAccessOutputStream rout = new FileCacheRandomAccessOutputStream(fout);
 				
 				File[] files = FileUtils.listFilesMatching(new File(args[0]), args[1]);
 				BufferedImage[] images = new BufferedImage[files.length];				
@@ -313,6 +316,7 @@ Here I am going to show some examples of how to use "icafe" library:
 				TIFFTweaker.writeMultipageTIFF(rout, param, images);
 
 				rout.close();
+                fout.close(); // Need to close the underlying stream explicitly!!!
 			}
 		}
 
