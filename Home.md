@@ -252,7 +252,7 @@ Here I am going to show some examples of how to use "icafe" library:
                                 FileOutputStream fin = new FileInputStream(args[0]);
 				RandomAccessInputStream rin = new FileCacheRandomAccessInputStream(fin);
 				TIFFTweaker.splitPages(rin, FileUtils.getNameWithoutExtension(new File(args[0])));
-			rin.close();
+			        rin.close();
                     fin.close(); / / Need to close the underlying stream explicitly!!!
 			}
 		}
