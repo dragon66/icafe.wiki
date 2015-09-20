@@ -3,8 +3,8 @@
 		import java.io.IOException;
 	    import java.util.Map;
 
-	    import cafe.image.meta.Metadata;
-	    import cafe.image.meta.MetadataType;
+	    import com.icafe4j.image.meta.Metadata;
+	    import com.icafe4j.image.meta.MetadataType;
 
 	    public class TestMetadata {
 
@@ -29,7 +29,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 
    There are several places where you may find a JPEG thumbnail - APP0, APP1, and APP13 segments. APP1 segment often stores EXIF data along with a thumbnail. APP0 also called JFIF segment which may contain a thumbnail image but this is rather rare. APP13 also referred to as Adobe IRB (Image Resource Block) which often contains a thumbnail. We can extract JFIF, EXIF and/or APP13 Photoshop thumbnail images from JPEG image like this:
 		import java.io.FileInputStream;
-                import cafe.image.meta.Metadata;
+                import com.icafe4j.image.meta.Metadata;
 
 		public class TestExtractThumbnails {
 			public static void main(String[] args) throws Exception {
@@ -51,16 +51,16 @@ Run something like "java TestMetadata images\12.jpg" to test.
    With "icafe", We can also insert an EXIF thumbnail image into a JPEG image. This is an on-going function given the complexity of the EXIF data structure. An interesting thing is the thumbnail of a JPEG image is **NOT** necessarily the same content as the main image itself depending on the image manipulation software that was used to create the JPEG. Now let's see what this means by inserting a thumbnail resized from a different image to an existing image.
 
 		import java.util.Date;
-        import cafe.image.meta.Metadata;
-		import cafe.image.meta.exif.Exif;
-        import cafe.image.meta.exif.JpegExif;
-		import cafe.image.meta.exif.ExifTag;
-		import cafe.image.tiff.ASCIIField;
-		import cafe.image.tiff.IFD;
-		import cafe.image.tiff.RationalField;
-		import cafe.image.tiff.ShortField;
-		import cafe.image.tiff.TiffField;
-		import cafe.image.tiff.UndefinedField;
+        import com.icafe4j.image.meta.Metadata;
+		import com.icafe4j.image.meta.exif.Exif;
+        import com.icafe4j.image.meta.exif.JpegExif;
+		import com.icafe4j.image.meta.exif.ExifTag;
+		import com.icafe4j.image.tiff.ASCIIField;
+		import com.icafe4j.image.tiff.IFD;
+		import com.icafe4j.image.tiff.RationalField;
+		import com.icafe4j.image.tiff.ShortField;
+		import com.icafe4j.image.tiff.TiffField;
+		import com.icafe4j.image.tiff.UndefinedField;
 
 		public class TestInsertThumbnail {
 			public static void main(String[] args) throws Exception {
@@ -436,8 +436,8 @@ Run something like "java TestMetadata images\12.jpg" to test.
 
 	    import java.io.FileInputStream;
 		import java.io.FileOutputStream;
-        import cafe.image.meta.Metadata;
-        import cafe.image.meta.MetadataType;
+        import com.icafe4j.image.meta.Metadata;
+        import com.icafe4j.image.meta.MetadataType;
 
 		public class TestRemoveExif {
 			public static void main(String[] args) throws Exception {
@@ -464,14 +464,14 @@ Run something like "java TestMetadata images\12.jpg" to test.
 		import java.text.SimpleDateFormat;
 		import java.util.Date;
 
-		import cafe.image.tiff.ASCIIField;
-		import cafe.image.tiff.TIFFImage;
-		import cafe.image.tiff.TiffField;
-		import cafe.image.tiff.TiffTag;
-		import cafe.io.FileCacheRandomAccessInputStream;
-		import cafe.io.FileCacheRandomAccessOutputStream;
-		import cafe.io.RandomAccessInputStream;
-		import cafe.io.RandomAccessOutputStream;
+		import com.icafe4j.image.tiff.ASCIIField;
+		import com.icafe4j.image.tiff.TIFFImage;
+		import com.icafe4j.image.tiff.TiffField;
+		import com.icafe4j.image.tiff.TiffTag;
+		import com.icafe4j.io.FileCacheRandomAccessInputStream;
+		import com.icafe4j.io.FileCacheRandomAccessOutputStream;
+		import com.icafe4j.io.RandomAccessInputStream;
+		import com.icafe4j.io.RandomAccessOutputStream;
 
 		public class TestTIFFImage {
 			// Test manipulate TIFF image
@@ -502,9 +502,9 @@ Run something like "java TestMetadata images\12.jpg" to test.
    This is an example showing how to extract and show ICC_Profile information from a JPEG image:
 
 		import java.io.FileInputStream;
-        import cafe.image.meta.Metadata;
-        import cafe.image.meta.MetadataType;
-		import cafe.image.meta.icc.ICCProfile;
+        import com.icafe4j.image.meta.Metadata;
+        import com.icafe4j.image.meta.MetadataType;
+		import com.icafe4j.image.meta.icc.ICCProfile;
 
 		public class TestReadICCProfile {
 			public static void main(String[] args) throws Exception {
@@ -586,10 +586,10 @@ Run something like "java TestMetadata images\12.jpg" to test.
 		import java.io.FileInputStream;
 		import java.io.FileOutputStream;
 
-		import cafe.image.png.PNGTweaker;
-		import cafe.image.png.Chunk;
-		import cafe.image.png.ChunkType;
-		import cafe.image.png.TextBuilder;
+		import com.icafe4j.image.png.PNGTweaker;
+		import com.icafe4j.image.png.Chunk;
+		import com.icafe4j.image.png.ChunkType;
+		import com.icafe4j.image.png.TextBuilder;
 
 		public class TestPNGTweaker {
 			public static void main(String[] args) throws Exception {
