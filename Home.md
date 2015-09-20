@@ -16,16 +16,16 @@ Here I am going to show some examples of how to use "icafe" library:
 		import javax.swing.JLabel;
 		import javax.swing.JScrollPane;
 
-		import cafe.image.ImageIO;
-		import cafe.image.ImageParam;
-		import cafe.image.ImageType;
-		import cafe.image.options.JPEGOptions;
-		import cafe.image.options.PNGOptions;
-		import cafe.image.options.TIFFOptions;
-		import cafe.image.png.Filter;
-		import cafe.image.tiff.TiffFieldEnum.PhotoMetric;
-		import cafe.image.tiff.TiffFieldEnum.Compression;
-		import cafe.image.writer.ImageWriter;
+		import com.icafe4j.image.ImageIO;
+		import com.icafe4j.image.ImageParam;
+		import com.icafe4j.image.ImageType;
+		import com.icafe4j.image.options.JPEGOptions;
+		import com.icafe4j.image.options.PNGOptions;
+		import com.icafe4j.image.options.TIFFOptions;
+		import com.icafe4j.image.png.Filter;
+		import com.icafe4j.image.tiff.TiffFieldEnum.PhotoMetric;
+		import com.icafe4j.image.tiff.TiffFieldEnum.Compression;
+		import com.icafe4j.image.writer.ImageWriter;
 
 
 		public class TestImageIO {
@@ -153,10 +153,10 @@ Here I am going to show some examples of how to use "icafe" library:
 
      This is how you can split an animated GIF into separate GIF images:
 
-		import cafe.image.ImageIO;
-		import cafe.image.ImageType;
-		import cafe.image.gif.GIFTweaker;
-		import cafe.image.writer.ImageWriter;
+		import com.icafe4j.image.ImageIO;
+		import com.icafe4j.image.ImageType;
+		import com.icafe4j.image.gif.GIFTweaker;
+		import com.icafe4j.image.writer.ImageWriter;
 
         import java.io.FileInputStream;
 
@@ -200,8 +200,8 @@ Here I am going to show some examples of how to use "icafe" library:
 		import java.awt.image.BufferedImage;
 		import java.io.FileOutputStream;
 
-		import cafe.image.gif.GIFTweaker;
-		import cafe.util.FileUtils;
+		import com.icafe4j.image.gif.GIFTweaker;
+		import com.icafe4j.util.FileUtils;
 
 		public class TestGIFTweaker {
 
@@ -242,9 +242,9 @@ Here I am going to show some examples of how to use "icafe" library:
 
    The following example shows how you can use "icafe" to split a multipage TIFF image into single page TIFFs without ~~JAI~~ - yes, you **don't** need ~~JAI~~ or any native code to split a multipage TIFF anymore, just pure Java:
 
-		import cafe.io.RandomAccessInputStream;
-		import cafe.io.FileCacheRandomAccessInputStream;
-		import cafe.util.FileUtils;
+		import com.icafe4j.io.RandomAccessInputStream;
+		import com.icafe4j.io.FileCacheRandomAccessInputStream;
+		import com.icafe4j.util.FileUtils;
 
 		public class TestTIFFTweaker {
 
@@ -267,16 +267,16 @@ Here I am going to show some examples of how to use "icafe" library:
 		import java.io.FileInputStream;
 		import java.io.FileOutputStream;
 
-		import cafe.image.ImageParam;
-        import cafe.image.ColorType;
-		import cafe.image.options.TIFFOptions;
-		import cafe.image.tiff.TIFFTweaker;
-		import cafe.image.tiff.TiffFieldEnum.Compression;
-		import cafe.io.FileCacheRandomAccessInputStream;
-		import cafe.io.FileCacheRandomAccessOutputStream;
-		import cafe.io.RandomAccessInputStream;
-		import cafe.io.RandomAccessOutputStream;
-		import cafe.util.FileUtils;
+		import com.icafe4j.image.ImageParam;
+        import com.icafe4j.image.ColorType;
+		import com.icafe4j.image.options.TIFFOptions;
+		import com.icafe4j.image.tiff.TIFFTweaker;
+		import com.icafe4j.image.tiff.TiffFieldEnum.Compression;
+		import com.icafe4j.io.FileCacheRandomAccessInputStream;
+		import com.icafe4j.io.FileCacheRandomAccessOutputStream;
+		import com.icafe4j.io.RandomAccessInputStream;
+		import com.icafe4j.io.RandomAccessOutputStream;
+		import com.icafe4j.util.FileUtils;
 
 		public class TestTIFFTweaker {
 
@@ -332,11 +332,11 @@ Here I am going to show some examples of how to use "icafe" library:
 		import java.io.FileNotFoundException;
 		import java.io.IOException;
 
-		import cafe.image.tiff.TIFFTweaker;
-		import cafe.io.FileCacheRandomAccessInputStream;
-		import cafe.io.FileCacheRandomAccessOutputStream;
-		import cafe.io.RandomAccessInputStream;
-		import cafe.io.RandomAccessOutputStream;
+		import com.icafe4j.image.tiff.TIFFTweaker;
+		import com.icafe4j.io.FileCacheRandomAccessInputStream;
+		import com.icafe4j.io.FileCacheRandomAccessOutputStream;
+		import com.icafe4j.io.RandomAccessInputStream;
+		import com.icafe4j.io.RandomAccessOutputStream;
 
 		import java.io.FileOutputStream;
 
