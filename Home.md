@@ -149,7 +149,7 @@ Here I am going to show some examples of how to use "icafe" library:
     [NeuQuant - neural network algorithm]
    ![neuquant](https://cloud.githubusercontent.com/assets/7292053/9867196/e4d38c36-5b38-11e5-90a3-c7a72bf18e6c.gif)
 
-    As you see, using "icafe", even when saved as GIF image, the quality is great!
+    As can be seen, using "icafe", even when saved as GIF image, the quality is great!
 ***
 * Split animated GIF
 
