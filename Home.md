@@ -213,7 +213,6 @@ Here I am going to show some examples of how to use "icafe" library:
 				FileOutputStream fout = new FileOutputStream("flypiggie.gif");
 				
 				File[] files = FileUtils.listFilesMatching(new File(args[0]), args[1]);
-				'
 				BufferedImage[] images = new BufferedImage[files.length];
 				int[] delays = new int[images.length];
 				
