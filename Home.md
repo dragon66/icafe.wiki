@@ -229,7 +229,7 @@ Here I am going to show some examples of how to use "icafe" library:
 			}
 		}
 
-   We run it like this: `java TestGIFTweaker images  tmp-\d{1,2}\.gif`. The first argument is the folder containing the separate GIF images, and the second argument is an regular expression to select the GIF images to create the animated GIF. Here our frames are named "tmp-00.gif" through "tmp-04.gif" and the output is "flypiggie.gif" as shown below:
+   We run it like this: `java TestGIFTweaker images  tmp-\d{1,2}\.gif`. The first argument is the folder containing the separate GIF images, and the second argument is a regular expression to select the GIF images to create the animated GIF. Here our frames are named "tmp-00.gif" through "tmp-04.gif" and the output is "flypiggie.gif" as shown below:
 
 
  ![piggie-00](https://github.com/dragon66/icafe/raw/master/images/tmp-00.gif) ![flypigge](https://github.com/dragon66/icafe/raw/master/images/flypiggie.gif)   
