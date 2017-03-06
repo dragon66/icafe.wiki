@@ -453,6 +453,57 @@ Run something like "java TestMetadata images\12.jpg" to test.
 
    Still as easy as before plus we don't even need to re-compress the original image! 
 ***
+* Bulk insertion of a collection of metadata into a JPEG or TIFF image simultaneously without creating temporary file
+   In the past, it was a bit clumsy if we want to insert more than one metadata type into an image by one method call. We have to keep an intermediate (temporary) file if we need to insert another type of metadata after the first one. Now ICAFE support insert a collection of metadata into JPEG and TIFF through one simple method call on Metadata as Metadata.insertMetadata().
+
+            fin = new FileInputStream("images/exif.tif");
+		fout = new FileOutputStream("exif-exif-iptc-comment- inserted.tif");
+
+		List<Metadata> metaList = new ArrayList<Metadata>();
+		metaList.add(populateExif(TiffExif.class));
+		metaList.add(createIPTC());
+		metaList.add(new Comments(Arrays.asList("Comment1", "Comment2")));
+		
+		Metadata.insertMetadata(metaList, fin, fout);
+                
+		// This method is for testing only
+		private static Exif populateExif(Class<?> exifClass) throws IOException {
+			// Create an EXIF wrapper
+			Exif exif = exifClass == (TiffExif.class)?new TiffExif() : new JpegExif();
+			exif.addImageField(TiffTag.WINDOWS_XP_AUTHOR, FieldType.WINDOWSXP, "Author");
+			exif.addImageField(TiffTag.WINDOWS_XP_KEYWORDS, FieldType.WINDOWSXP, "Copyright;Author");
+			DateFormat formatter = new SimpleDateFormat("yyyy:MM:dd HH:mm:ss");
+			exif.addExifField(ExifTag.EXPOSURE_TIME, FieldType.RATIONAL, new int[] {10, 600});
+			exif.addExifField(ExifTag.FNUMBER, FieldType.RATIONAL, new int[] {49, 10});
+			exif.addExifField(ExifTag.ISO_SPEED_RATINGS, FieldType.SHORT, new short[]{273});
+			//All four bytes should be interpreted as ASCII values - represents [0220] - new byte[]{48, 50, 50, 48}
+			exif.addExifField(ExifTag.EXIF_VERSION, FieldType.UNDEFINED, "0220".getBytes());
+			exif.addExifField(ExifTag.DATE_TIME_ORIGINAL, FieldType.ASCII, formatter.format(new Date()));
+			exif.addExifField(ExifTag.DATE_TIME_DIGITIZED, FieldType.ASCII, formatter.format(new Date()));
+			exif.addExifField(ExifTag.FOCAL_LENGTH, FieldType.RATIONAL, new int[] {240, 10});		
+			// Insert ThumbNailIFD
+			// Since we don't provide thumbnail image, it will be created later from the input stream
+			exif.setThumbnailRequired(true);
+			
+			return exif;
+		}
+		
+		private static List<IPTCDataSet> createIPTCDataSet() {
+			List<IPTCDataSet> iptcs = new ArrayList<IPTCDataSet>();
+			iptcs.add(new IPTCDataSet(IPTCApplicationTag.COPYRIGHT_NOTICE, "Copyright 2014-2016, yuwen_66@yahoo.com"));
+			iptcs.add(new IPTCDataSet(IPTCApplicationTag.CATEGORY, "ICAFE"));
+			iptcs.add(new IPTCDataSet(IPTCApplicationTag.KEY_WORDS, "Welcome 'icafe' user!"));
+			
+			return iptcs;
+		}
+	
+		private static IPTC createIPTC() {
+			IPTC iptc = new IPTC();
+			iptc.addDataSets(createIPTCDataSet());
+			return iptc;
+		}
+                
+***
 * "In place" TIFF image manipulation
    
    With "icafe", we could even do some "in place" TIFF image manipulation. The "TIFFImage" class is a simple wrapper for a TIFF image either single or multipage TIFF. It has methods to add to or remove fields from certain page of a TIFF image. You can also remove pages from a multipage TIFF image. Here is an example to insert a "DateTime" field to the last page of a multipage TIFF:
