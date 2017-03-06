@@ -457,7 +457,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 
    In the past, it was a bit clumsy if we want to insert more than one metadata type into an image by one method call. We have to keep an intermediate (temporary) file if we need to insert another type of metadata after the first one. Now ICAFE support insert a collection of metadata into JPEG and TIFF through one simple method call on Metadata as Metadata.insertMetadata().
 
-       fin = new FileInputStream("images/exif.tif");
+        fin = new FileInputStream("images/exif.tif");
 		fout = new FileOutputStream("exif-exif-iptc-comment- inserted.tif");
 
 		List<Metadata> metaList = new ArrayList<Metadata>();
