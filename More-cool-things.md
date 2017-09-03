@@ -455,7 +455,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 ***
 * Bulk insertion of a collection of metadata into a JPEG or TIFF image simultaneously without creating temporary file
 
-   In the past, it was a bit clumsy if we want to insert more than one metadata types into an image by one method call. We have to keep an intermediate (temporary) file if we need to insert another type of metadata after the previous one. Now ICAFE support insert a collection of metadata into JPEG and TIFF through one simple method call on Metadata as Metadata.insertMetadata().
+   In the past, it was a bit clumsy if we want to insert more than one metadata types into an image by one method call. We have to keep an intermediate (temporary) file if we need to insert another type of metadata after the previous one. Now ICAFE supports insertion of a collection of metadata into JPEG and TIFF through one simple method call on Metadata as Metadata.insertMetadata().
 
         fin = new FileInputStream("images/exif.tif");
 		fout = new FileOutputStream("exif-exif-iptc-comment- inserted.tif");
@@ -503,6 +503,10 @@ Run something like "java TestMetadata images\12.jpg" to test.
 			iptc.addDataSets(createIPTCDataSet());
 			return iptc;
 		}
+
+***
+* Insert XMP data into images
+ICAFE can also insert Adobe XMP data as well as other types of metadata such ICC profile, IPTC, Adobe IRB, Exif etc into images. For JPEG images, it can automatically spit the input XMP data if it doesn't fit into one APP1 segment. This new feature has removed the dependency on third party API to do the work. A good example can be found in TestMetadata.java from the source test folder where a image with extended XMP data is read into a XMP object and merged into one XMP document. This merged document is then inserted into a new JPEG image. As the size of the merged XMP document will exceed a normal JPEG segment size (about 65500 bytes), icafe will try to split it into one standard XMP part and one extended XMP part. The standard XMP part will fit into one segment and if the extended XMP part can fit into one segment, it will be inserted into one. Otherwise, it will be divided into roughly equal size parts and each one can fit into one segment. 
                 
 ***
 * "In place" TIFF image manipulation
