@@ -701,7 +701,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 
    This also created a new output PNG image "textInserted.png" ![example](https://github.com/dragon66/icafe/raw/master/images/textInserted.png)
 
-* Extract XMP data from JPEG, TIFF, PNG, GIF etc
+* Extract/Insert XMP data from/into JPEG, TIFF, PNG, GIF etc
 
    Adobe sometimes uses APP1 segment to store XMP data which you can also extract with "icafe". The following are the XMP data extracted from "cmykjpg.jpg":
 
