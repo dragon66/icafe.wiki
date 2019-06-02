@@ -30,11 +30,11 @@
 	     private static void printMetadata(MetadataEntry entry, String indent, String increment) {
 	         System.out.println(indent + entry.getKey() + (StringUtils.isNullOrEmpty(entry.getValue())? "" : ": " + entry.getValue()));
 	         if(entry.isMetadataEntryGroup()) {
-		      indent += increment;
-		      Collection<MetadataEntry> entries = entry.getMetadataEntries();
-		      for(MetadataEntry e : entries) {
-		          printMetadata(e, indent, increment);
-		      }			
+		        indent += increment;
+		        Collection<MetadataEntry> entries = entry.getMetadataEntries();
+		        for(MetadataEntry e : entries) {
+		            printMetadata(e, indent, increment);
+		        }			
 	          }
 	     }
         }
