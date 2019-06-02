@@ -22,6 +22,16 @@
 			    }			
 			}
 		 }
+                 private void printMetadata(MetadataEntry entry, String indent, String increment) {
+		logger.info(indent + entry.getKey() + (StringUtils.isNullOrEmpty(entry.getValue())? "" : ": " + entry.getValue()));
+		if(entry.isMetadataEntryGroup()) {
+			indent += increment;
+			Collection<MetadataEntry> entries = entry.getMetadataEntries();
+			for(MetadataEntry e : entries) {
+				printMetadata(e, indent, increment);
+			}			
+		}
+	}
 	  }
 
 Run something like "java TestMetadata images\12.jpg" to test.
