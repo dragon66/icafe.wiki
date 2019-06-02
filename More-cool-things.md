@@ -25,9 +25,9 @@
 		          }
 		     }			
 		 }
-	    }
+	   }
     
-	    private static void printMetadata(MetadataEntry entry, String indent, String increment) {
+	   private static void printMetadata(MetadataEntry entry, String indent, String increment) {
 	         System.out.println(indent + entry.getKey() + (StringUtils.isNullOrEmpty(entry.getValue())? "" : ": " + entry.getValue()));
 	         if(entry.isMetadataEntryGroup()) {
 		        indent += increment;
@@ -36,8 +36,8 @@
 		            printMetadata(e, indent, increment);
 		        }			
 	         }
-	    }
-      }
+	   }
+    }
 
 Run something like "java TestMetadata images\12.jpg" to test.
 ***
