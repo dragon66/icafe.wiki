@@ -11,7 +11,7 @@ import com.icafe4j.image.meta.MetadataType;
 import com.icafe4j.image.meta.xmp.XMP;
 import com.icafe4j.string.StringUtils;
 
-public class Test {
+public class TestMetadata {
 
 	public static void main(String[] args) throws IOException {
 		Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(args[0]);
