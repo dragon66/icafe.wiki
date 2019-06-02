@@ -11,7 +11,7 @@
        import com.icafe4j.image.meta.xmp.XMP;
        import com.icafe4j.string.StringUtils;
 
-       public class Test {
+        public class Test {
 	     public static void main(String[] args) throws IOException {
 		     Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(args[0]);
 		     for(Map.Entry<MetadataType, Metadata> entry : metadataMap.entrySet()) {
@@ -22,7 +22,7 @@
 			    while(iterator.hasNext()) {
 			         MetadataEntry item = iterator.next();
 			         printMetadata(item, "", "     ");
-		         }
+		          }
 		       }			
 		    }
 	    }
