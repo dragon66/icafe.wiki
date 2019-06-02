@@ -10,26 +10,17 @@
 
 		public static void main(String[] args) throws IOException {
 			Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(args[0]);
-		logger.info("Start of metadata information:");
-		logger.info("Total number of metadata entries: {}", metadataMap.size());
-		int i = 0;
-		for(Map.Entry<MetadataType, Metadata> entry : metadataMap.entrySet()) {
-			//
-			logger.info("Metadata entry {} - {}", i, entry.getKey());
-			Metadata meta = entry.getValue();
-			if(meta instanceof XMP) XMP.showXMP((XMP)meta);
-			else {
+			for(Map.Entry<MetadataType, Metadata> entry : metadataMap.entrySet()) {
+			    Metadata meta = entry.getValue();
+			    if(meta instanceof XMP) XMP.showXMP((XMP)meta);
+			    else {
 				Iterator<MetadataEntry> iterator = entry.getValue().iterator();
-				
 				while(iterator.hasNext()) {
 					MetadataEntry item = iterator.next();
 					printMetadata(item, "", "     ");
 				}
-			}			
-			i++;
-			logger.info("-----------------------------------------");
-		}
-		logger.info("End of metadata information.");
+			    }			
+			}
 		}
 	}
 
