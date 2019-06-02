@@ -8,7 +8,7 @@
 
 	    public class TestMetadata {
 
-		public static void main(String[] args) throws IOException {
+		 public static void main(String[] args) throws IOException {
 			Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(args[0]);
 			for(Map.Entry<MetadataType, Metadata> entry : metadataMap.entrySet()) {
 			    Metadata meta = entry.getValue();
@@ -21,8 +21,8 @@
 				}
 			    }			
 			}
-		}
-	}
+		 }
+	  }
 
 Run something like "java TestMetadata images\12.jpg" to test.
 ***
