@@ -35,8 +35,8 @@
 		        for(MetadataEntry e : entries) {
 		            printMetadata(e, indent, increment);
 		        }			
-	          }
-	     }
+	         }
+	      }
         }
 
 Run something like "java TestMetadata images\12.jpg" to test.
