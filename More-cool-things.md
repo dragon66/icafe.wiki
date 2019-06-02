@@ -12,13 +12,12 @@
        import com.icafe4j.string.StringUtils;
 
        public class Test {
-
-	public static void main(String[] args) throws IOException {
-		Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(args[0]);
-		for(Map.Entry<MetadataType, Metadata> entry : metadataMap.entrySet()) {
-		    Metadata meta = entry.getValue();
-		    if(meta instanceof XMP) XMP.showXMP((XMP)meta);
-		    else {
+	   public static void main(String[] args) throws IOException {
+		 Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(args[0]);
+		 for(Map.Entry<MetadataType, Metadata> entry : metadataMap.entrySet()) {
+		     Metadata meta = entry.getValue();
+		     if(meta instanceof XMP) XMP.showXMP((XMP)meta);
+		     else {
 				Iterator<MetadataEntry> iterator = entry.getValue().iterator();
 				while(iterator.hasNext()) {
 					MetadataEntry item = iterator.next();
