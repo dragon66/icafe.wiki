@@ -716,7 +716,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 		End of Image
 
    This also created a new output PNG image "textInserted.png" ![example](https://github.com/dragon66/icafe/raw/master/images/textInserted.png)
-
+***
 * Extract XMP data from or insert XMP data into JPEG, TIFF, PNG, GIF etc
 
    Adobe sometimes uses APP1 segment to store XMP data which you can also extract with "icafe". The following are the XMP data extracted from "cmykjpg.jpg":
@@ -743,6 +743,14 @@ Run something like "java TestMetadata images\12.jpg" to test.
    ICAFE is also capable of inserting XMP data into different kinds of images which allow XMP data. It handles both standard XMP and extended XMP when inserting XMP data into JPEG images and the size of the XMP data exceeds a single JPEG segment capacity. In this case the whole XMP data is automatically split into standard and extended XMP parts and inserted into the image separately. This is transparent to the end user. No need to use third party API like Adobe XMP core to do this.
 
    The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG, PNG, and TIFF images; manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
+***
+* Extract Google Camera's depth map and Google Cardboard Camera image and audio pair.
+
+   Google has recently found some interesting usages for the old metadata embedded in Adobe XMP. 
+
+   One of the usage is Google's depth map data which in fact is a grayscale image hidden inside the actual image as a metadata, and in the case of JPEG, as XMP data to create blur effect. As the data itself is too big to fit into one JPEG APP1 block, the data is separated into a normal XMP and an extendedXMP. The normal XMP will fit into one APP1 block and the extendedXMP will be split is needed to make each part fits into one APP1. ICAFE can extract both normal XMP and extendedXMP parts to later merge them together.
+   
+
 
    [Things to be desired](https://github.com/dragon66/icafe/wiki/Things-to-be-desired)
 
