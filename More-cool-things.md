@@ -35,7 +35,7 @@
 		        for(MetadataEntry e : entries) {
 		            printMetadata(e, indent, increment);
 		        }			
-	          }
+	         }
 	      }
        }
 
