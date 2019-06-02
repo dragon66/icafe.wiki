@@ -1,46 +1,44 @@
 * Show image metadata (Support JPEG, GIF, BMP, PNG, TIFF images)
 
-> import java.io.IOException;
-> import java.util.Collection;
-> import java.util.Iterator;
-> import java.util.Map;
+       import java.io.IOException;
+       import java.util.Collection;
+       import java.util.Iterator;
+       import java.util.Map;
 
-> import com.icafe4j.image.meta.Metadata;
-> import com.icafe4j.image.meta.MetadataEntry;
-> import com.icafe4j.image.meta.MetadataType;
-> import com.icafe4j.image.meta.xmp.XMP;
-> import com.icafe4j.string.StringUtils;
+import com.icafe4j.image.meta.Metadata;
+import com.icafe4j.image.meta.MetadataEntry;
+import com.icafe4j.image.meta.MetadataType;
+import com.icafe4j.image.meta.xmp.XMP;
+import com.icafe4j.string.StringUtils;
 
-> public class Test {
+public class Test {
 
-> 	public static void main(String[] args) throws IOException {
-> 		Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(args[0]);
-> 		for(Map.Entry<MetadataType, Metadata> entry : metadataMap.entrySet()) {
-> 		    Metadata meta = entry.getValue();
-> 		    if(meta instanceof XMP) XMP.showXMP((XMP)meta);
-> 		    else {
-> 				Iterator<MetadataEntry> iterator = entry.getValue().iterator();
-> 				while(iterator.hasNext()) {
-> 					MetadataEntry item = iterator.next();
-> 					printMetadata(item, "", "     ");
-> 				}
-> 		    }			
-> 		}
-> 	}
->     
-> 	private static void printMetadata(MetadataEntry entry, String indent, String increment) {
-> 	    System.out.println(indent + entry.getKey() + (StringUtils.isNullOrEmpty(entry.getValue())? "" : ": " + entry.getValue()));
-> 	    if(entry.isMetadataEntryGroup()) {
-> 			 indent += increment;
-> 			 Collection<MetadataEntry> entries = entry.getMetadataEntries();
-> 			 for(MetadataEntry e : entries) {
-> 			     printMetadata(e, indent, increment);
-> 			 }			
-> 	    }
-> 	}
-> }
-
-
+	public static void main(String[] args) throws IOException {
+		Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(args[0]);
+		for(Map.Entry<MetadataType, Metadata> entry : metadataMap.entrySet()) {
+		    Metadata meta = entry.getValue();
+		    if(meta instanceof XMP) XMP.showXMP((XMP)meta);
+		    else {
+				Iterator<MetadataEntry> iterator = entry.getValue().iterator();
+				while(iterator.hasNext()) {
+					MetadataEntry item = iterator.next();
+					printMetadata(item, "", "     ");
+				}
+		    }			
+		}
+	}
+    
+	private static void printMetadata(MetadataEntry entry, String indent, String increment) {
+	    System.out.println(indent + entry.getKey() + (StringUtils.isNullOrEmpty(entry.getValue())? "" : ": " + entry.getValue()));
+	    if(entry.isMetadataEntryGroup()) {
+			 indent += increment;
+			 Collection<MetadataEntry> entries = entry.getMetadataEntries();
+			 for(MetadataEntry e : entries) {
+			     printMetadata(e, indent, increment);
+			 }			
+	    }
+	}
+}
 
 Run something like "java TestMetadata images\12.jpg" to test.
 ***
