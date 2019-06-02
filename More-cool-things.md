@@ -13,17 +13,17 @@
 
        public class Test {
 	     public static void main(String[] args) throws IOException {
-		   Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(args[0]);
-		   for(Map.Entry<MetadataType, Metadata> entry : metadataMap.entrySet()) {
-		       Metadata meta = entry.getValue();
-		       if(meta instanceof XMP) XMP.showXMP((XMP)meta);
-		       else {
+		     Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(args[0]);
+		     for(Map.Entry<MetadataType, Metadata> entry : metadataMap.entrySet()) {
+		        Metadata meta = entry.getValue();
+		        if(meta instanceof XMP) XMP.showXMP((XMP)meta);
+		        else {
 			    Iterator<MetadataEntry> iterator = entry.getValue().iterator();
 			    while(iterator.hasNext()) {
 			         MetadataEntry item = iterator.next();
 			         printMetadata(item, "", "     ");
-		          }
-		      }			
+		         }
+		     }			
 		  }
 	    }
     
