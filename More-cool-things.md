@@ -5,13 +5,13 @@
        import java.util.Iterator;
        import java.util.Map;
 
-import com.icafe4j.image.meta.Metadata;
-import com.icafe4j.image.meta.MetadataEntry;
-import com.icafe4j.image.meta.MetadataType;
-import com.icafe4j.image.meta.xmp.XMP;
-import com.icafe4j.string.StringUtils;
+       import com.icafe4j.image.meta.Metadata;
+       import com.icafe4j.image.meta.MetadataEntry;
+       import com.icafe4j.image.meta.MetadataType;
+       import com.icafe4j.image.meta.xmp.XMP;
+       import com.icafe4j.string.StringUtils;
 
-public class Test {
+       public class Test {
 
 	public static void main(String[] args) throws IOException {
 		Map<MetadataType, Metadata> metadataMap = Metadata.readMetadata(args[0]);
