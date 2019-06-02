@@ -23,8 +23,8 @@
 			         MetadataEntry item = iterator.next();
 			         printMetadata(item, "", "     ");
 		         }
-		     }			
-		  }
+		      }			
+		   }
 	    }
     
 	    private static void printMetadata(MetadataEntry entry, String indent, String increment) {
