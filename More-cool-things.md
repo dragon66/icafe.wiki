@@ -22,7 +22,7 @@
 			  while(iterator.hasNext()) {
 			       MetadataEntry item = iterator.next();
 			       printMetadata(item, "", "     ");
-		          }
+		        }
 		     }			
 		 }
 	   }
