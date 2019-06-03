@@ -760,6 +760,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
    [here](http://vectorcult.com/2015/12/extracting-the-audio-stereo-pair-from-cardboard-camera-3d-panoramic-images/).
    
    Here are the image extracted from the original image:
+
    ![](https://i.stack.imgur.com/egmyj.jpg)
    
    Unfortunately I can't figure out a way to insert the extracted MP4 audio here (Bird chirping and wave rustling)
