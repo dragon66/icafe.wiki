@@ -748,7 +748,16 @@ Run something like "java TestMetadata images\12.jpg" to test.
 
    Google has recently found some interesting usages for the old metadata embedded in Adobe XMP. 
 
-   One of the usage is Google's depth map data which in fact is a grayscale image hidden inside the actual image as a metadata, and in the case of JPEG, as XMP data to create blur effect. As the data itself is too big to fit into one JPEG APP1 block, the data is separated into a normal XMP and an extendedXMP. The normal XMP will fit into one APP1 block and the extendedXMP will be split is needed to make each part fits into one APP1. ICAFE can extract both normal XMP and extendedXMP parts to later merge them together.
+   One of the usage is Google's Depth Map data which in fact is a grayscale image hidden inside the actual image as a metadata, and in the case of JPEG, as XMP data to create blur effect. 
+
+   As the data itself is too big to fit into one JPEG APP1 block, the data is separated into a normal XMP and an extendedXMP. The normal XMP will fit into one APP1 block and the extendedXMP will be split is needed to make each part fits into one APP1. ICAFE can extract both normal XMP and extendedXMP parts to later merge them together.
+
+   On the following composed image, the left hand side is the image as seen by normal image decoders while the right hand side shows the depth map image extracted by ICAFE from the XMP metadata.
+
+   ![](https://i.stack.imgur.com/VUJCH.png)
+
+   The other usage of XMP metadata by Google is Cardboard Camera VR image and audio which can embed both image and audio in a normal image. The normal image act as the left eye image and the embedded one as the right eye image. You can also embed an audio to enjoy while having a VR experience. The following are what extracted by ICAFE from the VR image provided here:
+   ![](http://vectorcult.com/2015/12/extracting-the-audio-stereo-pair-from-cardboard-camera-3d-panoramic-images/)
    
 
 
