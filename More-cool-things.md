@@ -762,7 +762,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
    Here are the image extracted from the original image:
    ![](https://i.stack.imgur.com/egmyj.jpg)
    
-   Unfortunately I can't figure out a way to insert the extracted MP4 audio here (Bird chirping and wave piling)
+   Unfortunately I can't figure out a way to insert the extracted MP4 audio here (Bird chirping and wave rustling)
 
    [Things to be desired](https://github.com/dragon66/icafe/wiki/Things-to-be-desired)
 
