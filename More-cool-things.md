@@ -759,10 +759,10 @@ Run something like "java TestMetadata images\12.jpg" to test.
    The other usage of XMP metadata by Google is Cardboard Camera VR image and audio which can embed both image and audio in a normal image. The normal image act as the left eye image and the embedded one as the right eye image. You can also embed an audio to enjoy while having a VR experience. The following are what extracted by ICAFE from the VR image provided
    [here](http://vectorcult.com/2015/12/extracting-the-audio-stereo-pair-from-cardboard-camera-3d-panoramic-images/).
    
-   Here are the image and audio extracted from the original image:
+   Here are the image extracted from the original image:
+   ![](https://i.stack.imgur.com/egmyj.jpg)
    
-   
-
+   Unfortunately I can't figure out a way to insert the extracted MP4 audio here (Bird chirping and wave piling)
 
    [Things to be desired](https://github.com/dragon66/icafe/wiki/Things-to-be-desired)
 
