@@ -744,7 +744,7 @@ Run something like "java TestMetadata images\12.jpg" to test.
 
    The above examples are just part of the cool things that "icafe" could do. You can also remove ICC_Profile from JPEG, PNG, and TIFF images; manipulate PNG image trunks - inserting, deleting auxiliary chunks, merge or split IDATA chunk etc. The "TIFFTweaker" tool are able to insert pages into or remove pages from multi-page TIFF images as well.
 ***
-* Extract Google Camera's depth map and Google Cardboard Camera image and audio pair.
+* Extract Google Camera's depth map and Google Cardboard Camera image and audio pair from JPEG images.
 
    Google has recently found some interesting usages for the old metadata embedded in Adobe XMP. 
 
